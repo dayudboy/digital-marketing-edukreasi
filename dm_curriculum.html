@@ -1,0 +1,2543 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Digital Marketing — Edu Kreasi Akademi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Source+Serif+4:ital,wght@0,300;0,400;0,600;1,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy: #0a1628;
+  --navy2: #0f2040;
+  --gold: #c9a84c;
+  --gold-light: #e8c97a;
+  --cream: #faf6ef;
+  --ink: #1a1a2e;
+  --slate: #4a5568;
+  --rule: #d4b483;
+  --accent: #b8341b;
+  --teal: #1a6b6b;
+  --light-bg: #f5f0e8;
+  --light-gold: rgba(201,168,76,0.10);
+  --light-navy: rgba(10,22,40,0.05);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{
+  font-family:'Source Serif 4',Georgia,serif;
+  background:#e8e0d0;
+  color:var(--ink);
+  font-size:10.5pt;
+  line-height:1.65;
+}
+/* ---- PAGE SYSTEM ---- */
+.page{
+  width:210mm;
+  min-height:297mm;
+  margin:8mm auto;
+  background:var(--cream);
+  padding:20mm 22mm 22mm 25mm;
+  box-shadow:0 4px 30px rgba(0,0,0,0.25);
+  position:relative;
+  page-break-after:always;
+  overflow:hidden;
+}
+.page::before{content:'';position:absolute;left:0;top:0;bottom:0;width:8mm;background:var(--navy);}
+.page::after{content:'';position:absolute;left:8mm;top:0;bottom:0;width:2mm;background:var(--gold);}
+
+/* ---- COVER ---- */
+.cover{background:var(--navy);padding:0;display:flex;flex-direction:column;justify-content:space-between;}
+.cover::before,.cover::after{display:none;}
+.cover-pattern{position:absolute;right:0;top:0;bottom:0;width:65mm;background:repeating-linear-gradient(45deg,transparent,transparent 8px,rgba(201,168,76,0.04) 8px,rgba(201,168,76,0.04) 9px);pointer-events:none;}
+.cover-top{padding:18mm 20mm 8mm;border-bottom:1px solid rgba(201,168,76,0.25);}
+.cover-logo-area{display:flex;align-items:center;gap:12px;margin-bottom:6mm;}
+.cover-logo-box{width:48px;height:48px;background:var(--gold);display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-weight:900;font-size:22px;color:var(--navy);}
+.cover-lembaga{font-family:'Source Serif 4',serif;font-size:8pt;color:rgba(255,255,255,0.5);letter-spacing:3px;text-transform:uppercase;}
+.cover-lembaga strong{display:block;color:var(--gold-light);font-size:11pt;letter-spacing:2px;}
+.cover-main{padding:14mm 20mm;flex:1;display:flex;flex-direction:column;justify-content:center;}
+.cover-badge{display:inline-block;border:1px solid var(--gold);color:var(--gold);font-size:7pt;letter-spacing:4px;text-transform:uppercase;padding:4px 14px;margin-bottom:8mm;font-family:'JetBrains Mono',monospace;}
+.cover-title{font-family:'Playfair Display',serif;font-size:46pt;font-weight:900;color:white;line-height:1.0;margin-bottom:4mm;}
+.cover-title span{color:var(--gold);display:block;}
+.cover-subtitle{font-size:13pt;color:rgba(255,255,255,0.55);font-style:italic;margin-bottom:10mm;font-weight:300;}
+.cover-divider{width:60px;height:2px;background:var(--gold);margin-bottom:8mm;}
+.cover-meta{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6mm;margin-top:4mm;}
+.cover-meta-item{border-left:2px solid var(--gold);padding-left:8px;}
+.cover-meta-label{font-size:6.5pt;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,0.4);font-family:'JetBrains Mono',monospace;margin-bottom:2px;}
+.cover-meta-value{font-size:9.5pt;color:white;font-weight:600;}
+.cover-bottom{padding:8mm 20mm;background:rgba(201,168,76,0.08);border-top:1px solid rgba(201,168,76,0.2);display:flex;justify-content:space-between;align-items:center;}
+.cover-bottom-text{font-size:7.5pt;color:rgba(255,255,255,0.38);font-family:'JetBrains Mono',monospace;}
+.cover-year{font-family:'Playfair Display',serif;font-size:30pt;color:rgba(201,168,76,0.25);font-weight:900;}
+
+/* ---- TYPOGRAPHY ---- */
+.chapter-header{margin-bottom:8mm;padding-bottom:4mm;border-bottom:2px solid var(--navy);}
+.chapter-label{font-family:'JetBrains Mono',monospace;font-size:7pt;letter-spacing:3px;text-transform:uppercase;color:var(--gold);margin-bottom:2mm;}
+.chapter-title{font-family:'Playfair Display',serif;font-size:22pt;font-weight:700;color:var(--navy);line-height:1.15;}
+.chapter-title .accent{color:var(--accent);}
+.section-title{font-family:'Playfair Display',serif;font-size:13pt;font-weight:700;color:var(--navy);margin:6mm 0 3mm;padding-left:10px;border-left:3px solid var(--gold);}
+.sub-title{font-family:'Source Serif 4',serif;font-size:10.5pt;font-weight:600;color:var(--teal);margin:4mm 0 2mm;}
+p{margin-bottom:2.5mm;text-align:justify;hyphens:auto;}
+
+/* ---- HEADER/FOOTER ---- */
+.pg-header{position:absolute;top:10mm;right:22mm;font-family:'JetBrains Mono',monospace;font-size:7pt;color:rgba(10,22,40,0.25);letter-spacing:1px;}
+.pg-footer{position:absolute;bottom:10mm;right:22mm;font-family:'JetBrains Mono',monospace;font-size:7pt;color:rgba(10,22,40,0.3);letter-spacing:1px;}
+
+/* ---- TABLES ---- */
+table{width:100%;border-collapse:collapse;margin:3mm 0 5mm;font-size:9pt;}
+thead tr{background:var(--navy);color:white;}
+thead th{padding:6px 8px;text-align:left;font-family:'JetBrains Mono',monospace;font-size:7.5pt;letter-spacing:1px;font-weight:600;}
+tbody tr:nth-child(even){background:rgba(10,22,40,0.04);}
+tbody td{padding:5px 8px;vertical-align:top;border-bottom:1px solid rgba(10,22,40,0.08);}
+.bold{font-weight:600;}
+
+/* ---- BOXES ---- */
+.info-box{background:rgba(10,22,40,0.05);border-left:3px solid var(--navy);padding:6px 10px;margin:3mm 0;font-size:9.5pt;}
+.gold-box{background:rgba(201,168,76,0.10);border:1px solid var(--gold);padding:8px 12px;margin:3mm 0;}
+.teal-box{background:rgba(26,107,107,0.08);border-left:3px solid var(--teal);padding:6px 10px;margin:3mm 0;}
+.accent-box{background:rgba(184,52,27,0.07);border-left:3px solid var(--accent);padding:6px 10px;margin:3mm 0;}
+.box-label{font-family:'JetBrains Mono',monospace;font-size:6.5pt;letter-spacing:2px;text-transform:uppercase;color:var(--gold);margin-bottom:3px;display:block;}
+
+/* ---- LISTS ---- */
+ul,ol{padding-left:16px;margin:2mm 0 3mm;}
+li{margin-bottom:1.5mm;font-size:9.5pt;}
+
+/* ---- GRIDS ---- */
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:5mm;margin:3mm 0;}
+.three-col{display:grid;grid-template-columns:1fr 1fr 1fr;gap:4mm;margin:3mm 0;}
+.col-box{border:1px solid rgba(10,22,40,0.12);padding:6px 9px;}
+.col-box-title{font-size:7.5pt;font-weight:600;color:var(--navy);font-family:'JetBrains Mono',monospace;letter-spacing:1px;margin-bottom:4px;text-transform:uppercase;border-bottom:1px solid var(--gold);padding-bottom:3px;}
+
+/* ---- PERTEMUAN CARD ---- */
+.pertemuan-header{background:var(--navy);color:white;padding:8px 14px;margin-bottom:4mm;display:flex;justify-content:space-between;align-items:center;}
+.pertemuan-num{font-family:'Playfair Display',serif;font-size:28pt;font-weight:900;color:var(--gold);line-height:1;opacity:.4;margin-right:10px;}
+.pertemuan-name{font-family:'Playfair Display',serif;font-size:13pt;font-weight:700;flex:1;}
+.pertemuan-dur{font-family:'JetBrains Mono',monospace;font-size:7.5pt;color:var(--gold-light);letter-spacing:1px;}
+.pertemuan-level{font-family:'JetBrains Mono',monospace;font-size:6.5pt;letter-spacing:2px;text-transform:uppercase;color:var(--gold);opacity:.7;margin-right:8px;}
+
+/* ---- LKPD ---- */
+.lkpd-header{padding:8px 12px;margin-bottom:4mm;}
+.lkpd-header.basic-hdr{background:var(--navy);}
+.lkpd-header.inter-hdr{background:var(--teal);}
+.lkpd-header.adv-hdr{background:#6b3a1a;}
+.lkpd-header .lbl{font-family:'JetBrains Mono',monospace;font-size:6.5pt;letter-spacing:3px;opacity:.7;text-transform:uppercase;color:white;}
+.lkpd-header .ttl{font-family:'Playfair Display',serif;font-size:12pt;font-weight:700;color:white;}
+.lkpd-section{border:1px solid rgba(10,22,40,0.18);padding:6px 10px;margin-bottom:3mm;}
+.lkpd-section-title{font-family:'JetBrains Mono',monospace;font-size:7pt;letter-spacing:2px;text-transform:uppercase;color:var(--teal);border-bottom:1px solid rgba(26,107,107,0.2);padding-bottom:3px;margin-bottom:4px;}
+.answer-line{border-bottom:1px solid rgba(10,22,40,0.15);height:6mm;margin-bottom:1.5mm;}
+.answer-box{border:1px solid rgba(10,22,40,0.12);min-height:16mm;padding:4px;margin-bottom:3mm;background:rgba(255,255,255,0.5);}
+
+/* ---- BADGES ---- */
+.tool-badge{display:inline-block;background:var(--navy);color:var(--gold-light);font-family:'JetBrains Mono',monospace;font-size:7pt;padding:2px 7px;margin:2px;letter-spacing:.5px;}
+.output-badge{display:inline-block;background:var(--teal);color:white;font-family:'JetBrains Mono',monospace;font-size:7pt;padding:2px 7px;margin:2px;}
+.level-badge{display:inline-block;padding:2px 10px;font-family:'JetBrains Mono',monospace;font-size:7pt;letter-spacing:2px;text-transform:uppercase;margin-right:4px;}
+.badge-basic{background:var(--navy);color:var(--gold);}
+.badge-inter{background:var(--teal);color:white;}
+.badge-adv{background:#6b3a1a;color:var(--gold-light);}
+
+/* ---- TOC ---- */
+.toc-item{display:flex;align-items:baseline;margin-bottom:2.5mm;font-size:9.5pt;}
+.toc-item .dots{flex:1;border-bottom:1px dotted rgba(10,22,40,0.22);margin:0 5px;}
+.toc-num{color:var(--slate);font-size:8pt;min-width:28px;}
+.toc-page{color:var(--navy);font-weight:600;font-size:9pt;min-width:20px;text-align:right;}
+.toc-section{font-family:'Playfair Display',serif;font-weight:700;color:var(--navy);font-size:10.5pt;margin:4mm 0 2mm;border-bottom:1px solid var(--gold);padding-bottom:1mm;}
+
+/* ---- RUBRIK ---- */
+.rubrik-level{display:grid;grid-template-columns:80px 1fr;gap:3mm;align-items:start;margin-bottom:2mm;}
+.rubrik-score{background:var(--navy);color:var(--gold);font-family:'Playfair Display',serif;font-size:17pt;font-weight:900;text-align:center;padding:5px;line-height:1.2;}
+.rubrik-score small{display:block;font-family:'JetBrains Mono',monospace;font-size:5.5pt;color:rgba(255,255,255,0.55);font-weight:400;}
+
+/* ---- PHASE BLOCKS ---- */
+.phase-block{display:flex;gap:3mm;margin-bottom:3mm;align-items:flex-start;}
+.phase-num{background:var(--navy);color:var(--gold);font-family:'Playfair Display',serif;font-weight:900;font-size:13pt;width:28px;height:28px;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.phase-content{flex:1;}
+.phase-title{font-weight:600;color:var(--navy);font-size:10pt;margin-bottom:1mm;}
+
+/* ---- SOP ---- */
+.sop-step{display:flex;align-items:flex-start;gap:3mm;margin-bottom:2.5mm;padding-bottom:2.5mm;border-bottom:1px solid rgba(10,22,40,0.08);}
+.sop-step-num{background:var(--teal);color:white;font-family:'JetBrains Mono',monospace;font-size:7.5pt;font-weight:600;padding:2px 6px;flex-shrink:0;margin-top:1px;}
+
+/* ---- SERTIFIKAT ---- */
+.sertifikat-page{background:var(--navy);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;position:relative;}
+.sertifikat-page::before,.sertifikat-page::after{display:none;}
+.sertifikat-border{border:2px solid var(--gold);padding:12mm;width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:space-between;position:relative;}
+.sertifikat-corner{position:absolute;width:18mm;height:18mm;border-color:var(--gold);border-style:solid;}
+.sertifikat-corner.tl{top:-2px;left:-2px;border-width:3px 0 0 3px;}
+.sertifikat-corner.tr{top:-2px;right:-2px;border-width:3px 3px 0 0;}
+.sertifikat-corner.bl{bottom:-2px;left:-2px;border-width:0 0 3px 3px;}
+.sertifikat-corner.br{bottom:-2px;right:-2px;border-width:0 3px 3px 0;}
+
+/* ---- SCRIPT ---- */
+.script-block{border-left:3px solid var(--gold);padding:6px 10px;margin:3mm 0;background:rgba(201,168,76,0.06);}
+.script-label{font-family:'JetBrains Mono',monospace;font-size:6.5pt;letter-spacing:2px;text-transform:uppercase;color:var(--gold);margin-bottom:3px;}
+.script-text{font-style:italic;color:var(--slate);font-size:9.5pt;}
+.script-note{font-size:8.5pt;color:var(--navy);margin-top:2mm;}
+
+hr.rule{border:none;border-top:1px solid var(--rule);margin:4mm 0;}
+.highlight{color:var(--accent);font-weight:600;}
+.mono{font-family:'JetBrains Mono',monospace;font-size:8.5pt;}
+.italic{font-style:italic;color:var(--slate);}
+
+.counter-reset{counter-reset:numbered;}
+.numbered-item{counter-increment:numbered;padding-left:22px;position:relative;margin-bottom:2mm;font-size:9.5pt;}
+.numbered-item::before{content:counter(numbered,decimal-leading-zero);position:absolute;left:0;font-family:'JetBrains Mono',monospace;font-size:7.5pt;color:var(--gold);font-weight:600;top:1px;}
+
+@media print{
+  body{background:white;}
+  .page{margin:0;box-shadow:none;page-break-after:always;}
+  @page{size:A4;margin:0;}
+}
+</style>
+</head>
+<body>
+
+<!-- COVER -->
+<section class="page cover">
+  <div class="cover-pattern"></div>
+  <div class="cover-top">
+    <div class="cover-logo-area">
+      <div class="cover-logo-box">EK</div>
+      <div>
+        <div class="cover-lembaga">Lembaga Pelatihan Kompetensi
+          <strong>EDU KREASI AKADEMI</strong>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="cover-main">
+    <div class="cover-badge">Dokumen Kurikulum Resmi · Program Pelatihan Kompetensi</div>
+    <div class="cover-title">
+      Digital
+      <span>Marketing</span>
+      Program
+    </div>
+    <div class="cover-subtitle">Kurikulum 3 Level · 24 Pertemuan · Sertifikasi Kompetensi</div>
+    <div class="cover-divider"></div>
+    <div class="cover-meta">
+      <div class="cover-meta-item">
+        <div class="cover-meta-label">Level</div>
+        <div class="cover-meta-value">Basic · Intermediate · Advance</div>
+      </div>
+      <div class="cover-meta-item">
+        <div class="cover-meta-label">Metode</div>
+        <div class="cover-meta-value">Praktik 70% · Teori 30%</div>
+      </div>
+      <div class="cover-meta-item">
+        <div class="cover-meta-label">Output</div>
+        <div class="cover-meta-value">Portofolio Profesional</div>
+      </div>
+    </div>
+  </div>
+  <div class="cover-bottom">
+    <div class="cover-bottom-text">Berbasis Praktik Nyata · Project Based Learning · Learning By Doing · Berorientasi Dunia Kerja</div>
+    <div class="cover-year">2025</div>
+  </div>
+</section>
+
+<!-- DAFTAR ISI -->
+<section class="page">
+  <div class="pg-header">EDU KREASI AKADEMI — Digital Marketing Program</div>
+  <div class="chapter-header">
+    <div class="chapter-label">Dokumen Resmi Program</div>
+    <div class="chapter-title">Daftar <span class="accent">Isi</span></div>
+  </div>
+
+  <div class="toc-section">A. Profil Program</div>
+  <div class="toc-item"><span class="toc-num">A.1</span> Identitas & Deskripsi Program <span class="dots"></span><span class="toc-page">3</span></div>
+  <div class="toc-item"><span class="toc-num">A.2</span> Tujuan, Sasaran & Kompetensi Lulusan <span class="dots"></span><span class="toc-page">4</span></div>
+
+  <div class="toc-section">B. Standar Kompetensi Lulusan (SKL)</div>
+  <div class="toc-item"><span class="toc-num">B.1</span> Pengetahuan, Keterampilan & Sikap Kerja <span class="dots"></span><span class="toc-page">5</span></div>
+
+  <div class="toc-section">C. Silabus — Level Basic (Pertemuan 1–8)</div>
+  <div class="toc-item"><span class="toc-num">C.1</span> Ringkasan Silabus Level Basic <span class="dots"></span><span class="toc-page">6</span></div>
+  <div class="toc-item"><span class="toc-num">C.2–9</span> Pertemuan 1–8 Level Basic (Detail) <span class="dots"></span><span class="toc-page">7–18</span></div>
+
+  <div class="toc-section">D. Silabus — Level Intermediate (Pertemuan 9–16)</div>
+  <div class="toc-item"><span class="toc-num">D.1</span> Ringkasan Silabus Level Intermediate <span class="dots"></span><span class="toc-page">19</span></div>
+  <div class="toc-item"><span class="toc-num">D.2–9</span> Pertemuan 9–16 Level Intermediate (Detail) <span class="dots"></span><span class="toc-page">20–31</span></div>
+
+  <div class="toc-section">E. Silabus — Level Advance (Pertemuan 17–24)</div>
+  <div class="toc-item"><span class="toc-num">E.1</span> Ringkasan Silabus Level Advance <span class="dots"></span><span class="toc-page">32</span></div>
+  <div class="toc-item"><span class="toc-num">E.2–9</span> Pertemuan 17–24 Level Advance (Detail) <span class="dots"></span><span class="toc-page">33–44</span></div>
+
+  <div class="toc-section">F. RPP Lengkap — Rencana Pelaksanaan Pembelajaran</div>
+  <div class="toc-item"><span class="toc-num">F.1–24</span> RPP Pertemuan 1–24 <span class="dots"></span><span class="toc-page">45–60</span></div>
+
+  <div class="toc-section">G. LKPD — Lembar Kerja Peserta Didik</div>
+  <div class="toc-item"><span class="toc-num">G.1–24</span> LKPD Pertemuan 1–24 <span class="dots"></span><span class="toc-page">61–72</span></div>
+
+  <div class="toc-section">H. Script Pemateri</div>
+  <div class="toc-item"><span class="toc-num">H.1–24</span> Script Pemateri Pertemuan 1–24 <span class="dots"></span><span class="toc-page">73–84</span></div>
+
+  <div class="toc-section">I. Sistem Penilaian & Rubrik</div>
+  <div class="toc-item"><span class="toc-num">I.1</span> Rubrik Penilaian Komprehensif <span class="dots"></span><span class="toc-page">85</span></div>
+  <div class="toc-item"><span class="toc-num">I.2</span> Evaluasi Peserta & Program <span class="dots"></span><span class="toc-page">86</span></div>
+  <div class="toc-item"><span class="toc-num">I.3</span> Kriteria Kelulusan & Sertifikasi <span class="dots"></span><span class="toc-page">87</span></div>
+
+  <div class="toc-section">J. Portofolio Lulusan & Kode Etik</div>
+  <div class="toc-item"><span class="toc-num">J.1</span> Portofolio Lulusan & Kode Etik Digital Marketer <span class="dots"></span><span class="toc-page">88</span></div>
+
+  <div class="toc-section">K. Template Sertifikat</div>
+  <div class="toc-item"><span class="toc-num">K.1</span> Template Sertifikat Kompetensi <span class="dots"></span><span class="toc-page">89</span></div>
+
+  <div class="pg-footer">Halaman 2</div>
+</section>
+
+<!-- PROFIL PROGRAM -->
+<section class="page">
+  <div class="pg-header">A. Profil Program</div>
+  <div class="chapter-header">
+    <div class="chapter-label">Bagian A</div>
+    <div class="chapter-title">Profil <span class="accent">Program</span></div>
+  </div>
+
+  <div class="section-title">A.1 Identitas Program</div>
+  <table>
+    <tbody>
+      <tr><td class="bold" style="width:35%">Nama Program</td><td>Digital Marketing — Edu Kreasi Akademi</td></tr>
+      <tr><td class="bold">Kode Program</td><td><span class="mono">EKA-DM-2025</span></td></tr>
+      <tr><td class="bold">Penyelenggara</td><td>Edu Kreasi Akademi</td></tr>
+      <tr><td class="bold">Jenis Program</td><td>Pelatihan Kompetensi Berbasis Praktik</td></tr>
+      <tr><td class="bold">Struktur Level</td><td>3 Level (Basic · Intermediate · Advance)</td></tr>
+      <tr><td class="bold">Total Pertemuan</td><td>24 Pertemuan</td></tr>
+      <tr><td class="bold">Durasi per Pertemuan</td><td>120 Menit (2 Jam Pelajaran)</td></tr>
+      <tr><td class="bold">Total Jam Pembelajaran</td><td>48 Jam</td></tr>
+      <tr><td class="bold">Bahasa Pengantar</td><td>Bahasa Indonesia</td></tr>
+    </tbody>
+  </table>
+
+  <div class="section-title">A.2 Deskripsi Program</div>
+  <p>Program <strong>Digital Marketing Edu Kreasi Akademi</strong> adalah program pelatihan kompetensi berbasis praktik yang dirancang untuk membekali peserta dengan kemampuan pemasaran digital dari fondasi hingga tingkat profesional. Program ini mengedepankan pendekatan <span class="highlight">Learning by Doing</span> — setiap konsep yang dipelajari langsung diaplikasikan melalui proyek nyata, studi kasus industri, dan produksi aset digital.</p>
+  <p>Berbeda dari kursus online atau seminar singkat, program ini tersusun dalam tiga level yang saling berkesinambungan: <strong>Level Basic</strong> membangun pondasi, <strong>Level Intermediate</strong> mengembangkan strategi, dan <strong>Level Advance</strong> menghasilkan praktisi profesional yang siap bersaing di industri digital.</p>
+
+  <div class="section-title">A.3 Karakter Pembelajaran</div>
+  <div class="three-col">
+    <div class="col-box" style="border-top:3px solid var(--navy);">
+      <div class="col-box-title">Berbasis Praktik</div>
+      <p style="font-size:8.5pt;">70% waktu digunakan untuk praktik langsung menggunakan tools nyata yang digunakan industri.</p>
+    </div>
+    <div class="col-box" style="border-top:3px solid var(--teal);">
+      <div class="col-box-title">Project Based Learning</div>
+      <p style="font-size:8.5pt;">Setiap level menghasilkan project nyata yang masuk ke portofolio profesional peserta.</p>
+    </div>
+    <div class="col-box" style="border-top:3px solid var(--gold);">
+      <div class="col-box-title">Learning By Doing</div>
+      <p style="font-size:8.5pt;">Peserta belajar dengan langsung mengeksekusi — bukan hanya mendengarkan teori.</p>
+    </div>
+    <div class="col-box" style="border-top:3px solid var(--accent);">
+      <div class="col-box-title">Interaktif</div>
+      <p style="font-size:8.5pt;">Diskusi, peer review, dan feedback mentor berlangsung di setiap sesi pembelajaran.</p>
+    </div>
+    <div class="col-box" style="border-top:3px solid var(--navy);">
+      <div class="col-box-title">Berorientasi Kerja</div>
+      <p style="font-size:8.5pt;">Semua output dirancang agar langsung dapat digunakan di dunia kerja nyata.</p>
+    </div>
+    <div class="col-box" style="border-top:3px solid var(--teal);">
+      <div class="col-box-title">Karakter Profesional</div>
+      <p style="font-size:8.5pt;">Pembentukan etika digital, kreativitas, dan profesionalisme adalah bagian dari kurikulum.</p>
+    </div>
+  </div>
+
+  <div class="section-title">A.4 Sasaran Peserta</div>
+  <div class="two-col">
+    <ul>
+      <li>Pelajar SMA/SMK yang ingin mempelajari digital marketing</li>
+      <li>Mahasiswa aktif yang ingin memiliki skill tambahan</li>
+      <li>Fresh graduate yang ingin masuk industri digital</li>
+      <li>Pelaku UMKM yang ingin memasarkan usahanya online</li>
+    </ul>
+    <ul>
+      <li>Content creator yang ingin memahami strategi marketing</li>
+      <li>Freelancer yang ingin menawarkan jasa digital marketing</li>
+      <li>Profesional muda yang ingin beralih karier</li>
+      <li>Pemilik usaha yang ingin mengelola pemasaran sendiri</li>
+    </ul>
+  </div>
+
+  <div class="section-title">A.5 Output per Level</div>
+  <div class="three-col">
+    <div class="col-box" style="border-top:3px solid var(--navy);">
+      <div class="col-box-title">Basic</div>
+      <p style="font-size:8.5pt;font-weight:600;color:var(--navy);margin-bottom:2px;">Mini Digital Portfolio</p>
+      <p style="font-size:8pt;">Persona, branding dasar, konten, copywriting, dan mini campaign sederhana.</p>
+    </div>
+    <div class="col-box" style="border-top:3px solid var(--teal);">
+      <div class="col-box-title">Intermediate</div>
+      <p style="font-size:8.5pt;font-weight:600;color:var(--teal);margin-bottom:2px;">Digital Marketing Campaign Plan</p>
+      <p style="font-size:8pt;">Funnel, konten lanjutan, SEO, landing page, iklan berbayar, dan analytics.</p>
+    </div>
+    <div class="col-box" style="border-top:3px solid #6b3a1a;">
+      <div class="col-box-title">Advance</div>
+      <p style="font-size:8.5pt;font-weight:600;color:#6b3a1a;margin-bottom:2px;">Professional Portfolio</p>
+      <p style="font-size:8pt;">Growth strategy, advanced ads, automation, career tools, dan integrated campaign.</p>
+    </div>
+  </div>
+
+  <div class="pg-footer">Halaman 3</div>
+</section>
+
+<!-- SKL -->
+<section class="page">
+  <div class="pg-header">B. Standar Kompetensi Lulusan</div>
+  <div class="chapter-header">
+    <div class="chapter-label">Bagian B</div>
+    <div class="chapter-title">Standar Kompetensi <span class="accent">Lulusan</span></div>
+  </div>
+
+  <div class="section-title">B.1 Matriks Kompetensi Lulusan</div>
+  <table>
+    <thead>
+      <tr><th style="width:33%">PENGETAHUAN</th><th style="width:33%">KETERAMPILAN</th><th style="width:34%">SIKAP KERJA</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Memahami konsep dan ekosistem Digital Marketing secara menyeluruh</td>
+        <td>Melakukan riset pasar dan analisis kompetitor menggunakan tools digital</td>
+        <td>Menunjukkan kreativitas dalam menghasilkan konten dan solusi pemasaran</td>
+      </tr>
+      <tr>
+        <td>Menguasai perilaku konsumen digital dan marketing funnel</td>
+        <td>Membuat customer persona berbasis data yang akurat</td>
+        <td>Bersikap profesional dalam setiap eksekusi proyek dan klien</td>
+      </tr>
+      <tr>
+        <td>Memahami prinsip branding digital dan value proposition</td>
+        <td>Membuat dan mengelola strategi konten multi-platform</td>
+        <td>Menjunjung tinggi etika digital dan hak cipta</td>
+      </tr>
+      <tr>
+        <td>Menguasai framework copywriting: AIDA, PAS, Storytelling</td>
+        <td>Menulis copy yang persuasif untuk berbagai media digital</td>
+        <td>Adaptif terhadap perubahan algoritma dan teknologi baru</td>
+      </tr>
+      <tr>
+        <td>Memahami algoritma media sosial dan strategi distribusi konten</td>
+        <td>Mengelola akun media sosial secara strategis dan terukur</td>
+        <td>Bertanggung jawab terhadap target dan KPI yang ditetapkan</td>
+      </tr>
+      <tr>
+        <td>Menguasai dasar SEO on-page, off-page, dan SEM</td>
+        <td>Membuat kampanye iklan berbayar di Meta Ads dan Google Ads</td>
+        <td>Memiliki problem-solving mindset dalam menghadapi tantangan digital</td>
+      </tr>
+      <tr>
+        <td>Memahami marketing analytics dan KPI digital marketing</td>
+        <td>Membaca dan menganalisis data untuk keputusan strategis</td>
+        <td>Berorientasi pada data (data-driven) dalam setiap keputusan</td>
+      </tr>
+      <tr>
+        <td>Menguasai penggunaan AI tools untuk efisiensi pemasaran</td>
+        <td>Menggunakan AI secara produktif dan bertanggung jawab</td>
+        <td>Berkomitmen pada pembelajaran berkelanjutan di era digital</td>
+      </tr>
+      <tr>
+        <td>Memahami marketing automation, CRM, dan affiliate marketing</td>
+        <td>Membangun sistem automation dan program afiliasi yang efektif</td>
+        <td>Menjaga kerahasiaan data pelanggan dan mematuhi kebijakan platform</td>
+      </tr>
+      <tr>
+        <td>Menguasai perencanaan kampanye terpadu (Integrated Campaign)</td>
+        <td>Menyusun proposal dan portofolio digital marketing profesional</td>
+        <td>Memiliki jiwa kewirausahaan digital yang tangguh dan inovatif</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="gold-box" style="margin-top:4mm;">
+    <span class="box-label">Tools Ecosystem Program</span>
+    <strong>AI:</strong> ChatGPT · Claude AI &nbsp;|&nbsp;
+    <strong>Design:</strong> Canva &nbsp;|&nbsp;
+    <strong>Video:</strong> CapCut &nbsp;|&nbsp;
+    <strong>Research:</strong> Google Trends · Keyword Planner · Ubersuggest &nbsp;|&nbsp;
+    <strong>Website:</strong> WordPress · Carrd &nbsp;|&nbsp;
+    <strong>Ads:</strong> Meta Ads Manager · Google Ads &nbsp;|&nbsp;
+    <strong>Analytics:</strong> Google Analytics 4 · Looker Studio &nbsp;|&nbsp;
+    <strong>Automation:</strong> Mailchimp · ManyChat
+  </div>
+
+  <div class="section-title" style="margin-top:4mm;">B.2 Tujuan Program</div>
+  <div class="counter-reset">
+    <div class="numbered-item">Membekali peserta dengan pengetahuan Digital Marketing yang komprehensif dari fondasi hingga strategi profesional.</div>
+    <div class="numbered-item">Melatih keterampilan praktis penggunaan platform dan tools pemasaran digital yang digunakan industri.</div>
+    <div class="numbered-item">Mengembangkan kemampuan perencanaan, eksekusi, dan evaluasi kampanye digital yang terukur.</div>
+    <div class="numbered-item">Mempersiapkan peserta untuk berkarier sebagai Digital Marketer, freelancer, atau pelaku usaha digital.</div>
+    <div class="numbered-item">Membentuk karakter profesional digital: etis, kreatif, analitis, dan adaptif terhadap perubahan.</div>
+    <div class="numbered-item">Menghasilkan portofolio nyata yang membuktikan kompetensi peserta kepada dunia kerja.</div>
+  </div>
+
+  <div class="pg-footer">Halaman 5</div>
+</section>
+
+<!-- SILABUS BASIC -->
+<section class="page">
+  <div class="pg-header">C. Silabus — Level Basic</div>
+  <div class="chapter-header">
+    <div class="chapter-label">Bagian C — Level Basic</div>
+    <div class="chapter-title">Silabus Level <span class="accent">Basic</span></div>
+  </div>
+
+  <div class="gold-box">
+    <span class="box-label">Fokus Level Basic</span>
+    Membangun pondasi Digital Marketing, memahami audiens, membuat aset digital, memproduksi konten, dan menjalankan campaign sederhana. Output akhir: <strong>Mini Digital Portfolio</strong>.
+  </div>
+
+  <div class="section-title">Ringkasan 8 Pertemuan — Level Basic</div>
+  <table>
+    <thead>
+      <tr><th style="width:8%">Ptm</th><th style="width:32%">Topik</th><th style="width:30%">Materi Utama</th><th style="width:14%">Tools</th><th style="width:16%">Output</th></tr>
+    </thead>
+    <tbody>
+      <tr><td class="bold" style="text-align:center">01</td><td>Digital Marketing Fundamentals & Digital Mindset</td><td>Ekosistem digital, consumer behavior, etika digital</td><td>Google Trends, Canva</td><td>Digital Mindset Map</td></tr>
+      <tr><td class="bold" style="text-align:center">02</td><td>Market Research, Competitor Analysis & Customer Persona</td><td>Target market, riset digital, persona berbasis data</td><td>Google Trends, Canva, Notion</td><td>2 Customer Persona Cards</td></tr>
+      <tr><td class="bold" style="text-align:center">03</td><td>Digital Branding & Value Proposition</td><td>Brand identity, USP, value proposition canvas</td><td>Canva, ChatGPT</td><td>Brand Identity Document</td></tr>
+      <tr><td class="bold" style="text-align:center">04</td><td>Content Marketing Strategy</td><td>Content pillar, calendar, 4E framework</td><td>Notion, Canva, ChatGPT</td><td>Content Calendar 30 Hari</td></tr>
+      <tr><td class="bold" style="text-align:center">05</td><td>Copywriting & Storytelling</td><td>AIDA, PAS, headline, CTA, storytelling</td><td>ChatGPT, Claude AI</td><td>5 Caption Siap Posting</td></tr>
+      <tr><td class="bold" style="text-align:center">06</td><td>Social Media & Short Video Marketing</td><td>Algoritma, hook 3 detik, Reels, TikTok, analytics</td><td>Meta Business Suite, CapCut</td><td>1 Reels/TikTok Published</td></tr>
+      <tr><td class="bold" style="text-align:center">07</td><td>Creative Content Production & AI Assistance</td><td>Desain visual, video editing, AI workflow, etika AI</td><td>Canva, CapCut, ChatGPT</td><td>3 Konten Visual + 1 Video</td></tr>
+      <tr><td class="bold" style="text-align:center">08</td><td>Mini Digital Campaign Project</td><td>Campaign brief, produksi, publishing, analisis, presentasi</td><td>Canva, Google Slides</td><td>Campaign Proposal + Presentasi</td></tr>
+    </tbody>
+  </table>
+
+  <div class="section-title">Output Portofolio Level Basic</div>
+  <div class="two-col">
+    <div>
+      <span class="output-badge">Digital Mindset Map</span>
+      <span class="output-badge">2 Customer Persona Cards</span>
+      <span class="output-badge">Brand Identity Document</span>
+      <span class="output-badge">Content Calendar 30 Hari</span>
+    </div>
+    <div>
+      <span class="output-badge">5 Caption Copywriting</span>
+      <span class="output-badge">1 Reels/TikTok Published</span>
+      <span class="output-badge">3 Konten Visual + 1 Video</span>
+      <span class="output-badge">Mini Campaign Proposal</span>
+    </div>
+  </div>
+
+  <div class="pg-footer">Halaman 6</div>
+</section>
+
+<section class="page">
+  <div class="pg-header">Silabus — Pertemuan 1 | Level BASIC</div>
+  <div class="pertemuan-header">
+    <div class="pertemuan-num">01</div>
+    <div>
+      <span class="pertemuan-level">BASIC</span>
+      <div class="pertemuan-name">Digital Marketing Fundamentals & Digital Mindset</div>
+    </div>
+    <div class="pertemuan-dur">120 Menit</div>
+  </div>
+
+  <div class="section-title">Tujuan Pembelajaran</div>
+  <p>Peserta memahami konsep dasar Digital Marketing, perkembangan ekosistem digital, dan perilaku konsumen di era digital sebagai fondasi seluruh strategi pemasaran.</p>
+
+  <div class="two-col">
+    <div>
+      <div class="sub-title">Materi Utama</div>
+      <ul><li>Pengertian Digital Marketing vs Marketing Tradisional</li><li>Perkembangan Marketing 1.0 hingga 6.0</li><li>Channel Digital Marketing: Owned, Earned, Paid Media</li><li>Consumer Behavior di era digital dan mobile-first</li><li>Marketing Funnel: Awareness → Consideration → Conversion → Loyalty</li><li>Etika Digital dan profesionalisme di dunia digital</li></ul>
+    </div>
+    <div>
+      <div class="sub-title">Aktivitas Praktik</div>
+      <ul><li>Pemetaan ekosistem digital bisnis sendiri atau brand pilihan</li><li>Identifikasi 3 touchpoint digital paling kritis dalam consumer journey</li><li>Diskusi: mengapa bisnis wajib hadir secara digital di 2025</li></ul>
+      <div class="sub-title">Tools</div>
+      <span class="tool-badge">Google Trends</span><span class="tool-badge">Similarweb</span><span class="tool-badge">Canva</span><span class="tool-badge">Google Search</span>
+      <div class="sub-title" style="margin-top:3mm;">Output Peserta</div>
+      <span class="output-badge">Digital Mindset Map</span><span class="output-badge">Consumer Journey Sketch</span>
+    </div>
+  </div>
+
+  <div class="section-title">Studi Kasus</div>
+  <div class="info-box"><p>Analisis transformasi digital Warung Pintar — dari toko kelontong konvensional menjadi bisnis berbasis teknologi digital. Peserta mengidentifikasi channel digital yang digunakan, strategi konten, dan dampak bisnisnya.</p></div>
+
+  <div class="section-title">Tugas Peserta</div>
+  <p>Buat laporan singkat 1 halaman: pilih 1 bisnis lokal yang Anda kenal, analisis kehadiran digitalnya (channel yang digunakan, konten, frekuensi posting), dan berikan 3 rekomendasi pengembangan.</p>
+
+  <div class="section-title">Evaluasi Mentor</div>
+  <p>Mentor menilai pemahaman konsep dasar, kemampuan mengidentifikasi komponen digital marketing, dan kualitas analisis awal terhadap ekosistem digital.</p>
+
+  <div class="pg-footer">Halaman 7</div>
+</section>
+
+<section class="page">
+  <div class="pg-header">Silabus — Pertemuan 2 | Level BASIC</div>
+  <div class="pertemuan-header">
+    <div class="pertemuan-num">02</div>
+    <div>
+      <span class="pertemuan-level">BASIC</span>
+      <div class="pertemuan-name">Market Research, Competitor Analysis & Customer Persona</div>
+    </div>
+    <div class="pertemuan-dur">120 Menit</div>
+  </div>
+
+  <div class="section-title">Tujuan Pembelajaran</div>
+  <p>Peserta mampu melakukan riset pasar secara digital, menganalisis kompetitor, dan menyusun customer persona yang akurat berbasis data sebagai fondasi strategi pemasaran.</p>
+
+  <div class="two-col">
+    <div>
+      <div class="sub-title">Materi Utama</div>
+      <ul><li>Target market dan segmentasi: demografis, psikografis, behavioral</li><li>Riset pasar digital: Google Trends, data marketplace, media sosial</li><li>Framework analisis kompetitor: SWOT Digital</li><li>Cara membuat customer persona berbasis data nyata</li><li>Pain points, goals, dan trigger keputusan beli konsumen</li><li>Jobs-to-be-Done (JTBD) Framework</li></ul>
+    </div>
+    <div>
+      <div class="sub-title">Aktivitas Praktik</div>
+      <ul><li>Riset pasar niche pilihan menggunakan Google Trends</li><li>Audit kompetitor: followers, engagement rate, jenis konten terbaik</li><li>Workshop pembuatan 2 customer persona menggunakan template terstruktur</li><li>Peer review: saling menilai persona antar peserta</li></ul>
+      <div class="sub-title">Tools</div>
+      <span class="tool-badge">Google Trends</span><span class="tool-badge">Canva</span><span class="tool-badge">Meta Audience Insights</span><span class="tool-badge">Notion</span>
+      <div class="sub-title" style="margin-top:3mm;">Output Peserta</div>
+      <span class="output-badge">Market Research Summary</span><span class="output-badge">2 Customer Persona Cards</span>
+    </div>
+  </div>
+
+  <div class="section-title">Studi Kasus</div>
+  <div class="info-box"><p>Studi kasus brand skincare lokal yang berhasil mengidentifikasi persona dengan sangat spesifik sehingga konten marketingnya konsisten viral di kalangan target audiens yang dituju. Peserta menganalisis bagaimana persona tersebut tercermin dalam setiap konten mereka.</p></div>
+
+  <div class="section-title">Tugas Peserta</div>
+  <p>Buat 2 customer persona lengkap untuk bisnis pilihan Anda: nama fiktif, usia, pekerjaan, platform digital favorit, jam aktif online, pain points, goals, dan trigger pembelian. Format: dokumen visual 1 halaman per persona.</p>
+
+  <div class="section-title">Evaluasi Mentor</div>
+  <p>Mentor menilai kelengkapan data persona, logika segmentasi pasar, relevansi dengan bisnis yang dipilih, dan kemampuan membedakan antara persona berbasis data vs asumsi.</p>
+
+  <div class="pg-footer">Halaman 8</div>
+</section>
+
+<section class="page">
+  <div class="pg-header">Silabus — Pertemuan 3 | Level BASIC</div>
+  <div class="pertemuan-header">
+    <div class="pertemuan-num">03</div>
+    <div>
+      <span class="pertemuan-level">BASIC</span>
+      <div class="pertemuan-name">Digital Branding & Value Proposition</div>
+    </div>
+    <div class="pertemuan-dur">120 Menit</div>
+  </div>
+
+  <div class="section-title">Tujuan Pembelajaran</div>
+  <p>Peserta mampu mendefinisikan identitas merek digital yang kuat, membangun value proposition yang membedakan dari kompetitor, dan menerapkan konsistensi brand di berbagai platform.</p>
+
+  <div class="two-col">
+    <div>
+      <div class="sub-title">Materi Utama</div>
+      <ul><li>Brand identity: nama, logo, warna, tipografi, brand voice</li><li>Brand positioning dan competitive differentiation</li><li>USP (Unique Selling Proposition) yang kuat</li><li>Value proposition canvas: customer jobs, pains, gains</li><li>Trust building di era digital: social proof, konsistensi</li><li>Personal branding vs corporate branding</li></ul>
+    </div>
+    <div>
+      <div class="sub-title">Aktivitas Praktik</div>
+      <ul><li>Analisis brand identity 2 brand lokal: elemen visual dan brand voice</li><li>Workshop pembuatan brand identity sederhana: nama, tagline, warna, tone</li><li>Menyusun value proposition canvas untuk bisnis pilihan</li></ul>
+      <div class="sub-title">Tools</div>
+      <span class="tool-badge">Canva</span><span class="tool-badge">ChatGPT</span><span class="tool-badge">Google Docs</span>
+      <div class="sub-title" style="margin-top:3mm;">Output Peserta</div>
+      <span class="output-badge">Brand Identity Document</span><span class="output-badge">Value Proposition Canvas</span>
+    </div>
+  </div>
+
+  <div class="section-title">Studi Kasus</div>
+  <div class="info-box"><p>Analisis brand Erigo — bagaimana brand lokal Tasikmalaya membangun identitas yang kuat melalui konsistensi visual, founder story, dan positioning sebagai 'Indonesian street fashion for the world'. Peserta mengidentifikasi elemen brand identity yang membuat Erigo berbeda.</p></div>
+
+  <div class="section-title">Tugas Peserta</div>
+  <p>Buat Brand Identity Document sederhana untuk bisnis Anda atau bisnis fiktif: nama brand, tagline, warna utama (2–3 warna), font pilihan, brand voice (formal/casual/playful), dan value proposition dalam 1 kalimat.</p>
+
+  <div class="section-title">Evaluasi Mentor</div>
+  <p>Mentor menilai kejelasan identitas brand, orisinalitas value proposition, konsistensi elemen branding, dan kemampuan peserta menjelaskan diferensiasi brandnya.</p>
+
+  <div class="pg-footer">Halaman 9</div>
+</section>
+
+<section class="page">
+  <div class="pg-header">Silabus — Pertemuan 4 | Level BASIC</div>
+  <div class="pertemuan-header">
+    <div class="pertemuan-num">04</div>
+    <div>
+      <span class="pertemuan-level">BASIC</span>
+      <div class="pertemuan-name">Content Marketing Strategy</div>
+    </div>
+    <div class="pertemuan-dur">120 Menit</div>
+  </div>
+
+  <div class="section-title">Tujuan Pembelajaran</div>
+  <p>Peserta mampu merancang strategi konten yang terstruktur dengan content pillar yang jelas, content calendar yang realistis, dan memahami jenis konten yang sesuai untuk setiap tahap marketing funnel.</p>
+
+  <div class="two-col">
+    <div>
+      <div class="sub-title">Materi Utama</div>
+      <ul><li>Content Marketing vs Traditional Marketing: mengapa konten adalah aset</li><li>Jenis konten: Edukasi, Hiburan, Inspirasi, Promosi (4E Framework)</li><li>Content Pillar Strategy: membangun identitas konten yang konsisten</li><li>Content Calendar: perencanaan 30 hari ke depan</li><li>Repurposing konten: 1 ide = 10 format berbeda</li><li>Metrik konten: Reach, Engagement, Save, Share</li></ul>
+    </div>
+    <div>
+      <div class="sub-title">Aktivitas Praktik</div>
+      <ul><li>Identifikasi 4–5 content pillar untuk bisnis pilihan</li><li>Membuat content calendar 2 minggu menggunakan template</li><li>Brainstorming 20 ide konten dalam 10 menit menggunakan AI</li></ul>
+      <div class="sub-title">Tools</div>
+      <span class="tool-badge">Notion</span><span class="tool-badge">Canva</span><span class="tool-badge">ChatGPT</span><span class="tool-badge">Google Sheets</span>
+      <div class="sub-title" style="margin-top:3mm;">Output Peserta</div>
+      <span class="output-badge">Content Pillar Document</span><span class="output-badge">2-Week Content Calendar</span>
+    </div>
+  </div>
+
+  <div class="section-title">Studi Kasus</div>
+  <div class="info-box"><p>Analisis strategi konten Kopi Kenangan di Instagram dan TikTok — bagaimana mereka membangun komunitas loyal melalui kombinasi konten edukatif (kopi culture), hiburan (humor barista), dan promosi (diskon). Peserta mengidentifikasi content pillar yang digunakan.</p></div>
+
+  <div class="section-title">Tugas Peserta</div>
+  <p>Buat content calendar 30 hari untuk bisnis pilihan: minimal 3 posting per minggu, variasikan jenis konten (edukasi, hiburan, promosi), sertakan topik spesifik dan format konten (feed, reels, story).</p>
+
+  <div class="section-title">Evaluasi Mentor</div>
+  <p>Mentor menilai variasi jenis konten, konsistensi dengan brand identity, kelayakan jadwal, dan kemampuan peserta menjelaskan alasan pemilihan topik untuk setiap konten.</p>
+
+  <div class="pg-footer">Halaman 10</div>
+</section>
+
+<section class="page">
+  <div class="pg-header">Silabus — Pertemuan 5 | Level BASIC</div>
+  <div class="pertemuan-header">
+    <div class="pertemuan-num">05</div>
+    <div>
+      <span class="pertemuan-level">BASIC</span>
+      <div class="pertemuan-name">Copywriting & Storytelling</div>
+    </div>
+    <div class="pertemuan-dur">120 Menit</div>
+  </div>
+
+  <div class="section-title">Tujuan Pembelajaran</div>
+  <p>Peserta mampu menulis copy yang persuasif menggunakan framework profesional dan membangun narasi brand yang autentik untuk berbagai platform digital.</p>
+
+  <div class="two-col">
+    <div>
+      <div class="sub-title">Materi Utama</div>
+      <ul><li>Hook dan headline: teknik membuat kalimat pembuka yang wajib dibaca</li><li>Framework AIDA: Attention, Interest, Desire, Action</li><li>Framework PAS: Problem, Agitate, Solution</li><li>CTA (Call-to-Action) yang efektif dan spesifik</li><li>Storytelling Framework: Hero's Journey dalam konten marketing</li><li>Copywriting untuk caption Instagram, TikTok, dan email</li></ul>
+    </div>
+    <div>
+      <div class="sub-title">Aktivitas Praktik</div>
+      <ul><li>Latihan menulis 3 variasi headline untuk produk yang sama</li><li>Menulis caption Instagram menggunakan AIDA dan PAS</li><li>Menyusun brand story menggunakan struktur Hero's Journey</li></ul>
+      <div class="sub-title">Tools</div>
+      <span class="tool-badge">ChatGPT</span><span class="tool-badge">Claude AI</span><span class="tool-badge">Google Docs</span><span class="tool-badge">Canva</span>
+      <div class="sub-title" style="margin-top:3mm;">Output Peserta</div>
+      <span class="output-badge">5 Caption Siap Posting</span><span class="output-badge">Brand Story Draft</span>
+    </div>
+  </div>
+
+  <div class="section-title">Studi Kasus</div>
+  <div class="info-box"><p>Bedah copy iklan Tokopedia yang sukses viral: mengidentifikasi formula copywriting yang digunakan, pesan emosional yang disampaikan, dan call to action yang mendorong konversi. Peserta menganalisis mengapa copy tersebut efektif.</p></div>
+
+  <div class="section-title">Tugas Peserta</div>
+  <p>Tulis 5 caption media sosial untuk bisnis Anda menggunakan framework berbeda: 2 menggunakan AIDA, 2 menggunakan PAS, 1 menggunakan storytelling. Sertakan penjelasan singkat framework yang digunakan.</p>
+
+  <div class="section-title">Evaluasi Mentor</div>
+  <p>Mentor menilai penggunaan framework yang benar, daya tarik hook di awal, kejelasan manfaat produk, dan efektivitas call to action dalam mendorong tindakan.</p>
+
+  <div class="pg-footer">Halaman 11</div>
+</section>
+
+<section class="page">
+  <div class="pg-header">Silabus — Pertemuan 6 | Level BASIC</div>
+  <div class="pertemuan-header">
+    <div class="pertemuan-num">06</div>
+    <div>
+      <span class="pertemuan-level">BASIC</span>
+      <div class="pertemuan-name">Social Media & Short Video Marketing</div>
+    </div>
+    <div class="pertemuan-dur">120 Menit</div>
+  </div>
+
+  <div class="section-title">Tujuan Pembelajaran</div>
+  <p>Peserta mampu mengelola akun media sosial secara strategis di Instagram dan TikTok, memahami cara kerja algoritma, dan memproduksi konten video pendek yang dioptimalkan untuk jangkauan organik.</p>
+
+  <div class="two-col">
+    <div>
+      <div class="sub-title">Materi Utama</div>
+      <ul><li>Algoritma Instagram 2025: Reels, Feed, Story, Explore</li><li>TikTok For You Page (FYP) mechanics dan cara memenangkannya</li><li>Anatomi video pendek viral: Hook 3 detik, Value, CTA</li><li>Optimasi profil: bio, link-in-bio, highlights, grid visual</li><li>Hashtag strategy yang relevan di 2025</li><li>Instagram & TikTok Insights: metrik yang wajib dipantau</li></ul>
+    </div>
+    <div>
+      <div class="sub-title">Aktivitas Praktik</div>
+      <ul><li>Audit akun media sosial sendiri dengan checklist 15 poin</li><li>Produksi 1 Reels/TikTok dengan hook yang terstruktur</li><li>Analisis 3 konten viral di niche pilihan: mengapa berhasil?</li></ul>
+      <div class="sub-title">Tools</div>
+      <span class="tool-badge">Meta Business Suite</span><span class="tool-badge">TikTok Creator Center</span><span class="tool-badge">CapCut</span><span class="tool-badge">Canva</span>
+      <div class="sub-title" style="margin-top:3mm;">Output Peserta</div>
+      <span class="output-badge">Platform Audit Report</span><span class="output-badge">1 Reels/TikTok Published</span>
+    </div>
+  </div>
+
+  <div class="section-title">Studi Kasus</div>
+  <div class="info-box"><p>Analisis strategi TikTok Scarlett Whitening — dari konten UGC, kolaborasi influencer micro, hingga program affiliate yang menghasilkan ribuan konten organik setiap bulan. Peserta mengidentifikasi pola konten yang konsisten digunakan.</p></div>
+
+  <div class="section-title">Tugas Peserta</div>
+  <p>Optimasi akun media sosial Anda berdasarkan checklist yang diberikan: perbaiki bio, highlight, dan konsistensi grid. Buat dan publish 1 Reels/TikTok dengan struktur hook-value-CTA yang telah dipelajari.</p>
+
+  <div class="section-title">Evaluasi Mentor</div>
+  <p>Mentor menilai pemahaman algoritma platform, kualitas hook video (apakah mampu menahan perhatian 3 detik pertama), konsistensi brand di profil, dan kemampuan membaca native analytics.</p>
+
+  <div class="pg-footer">Halaman 12</div>
+</section>
+
+<section class="page">
+  <div class="pg-header">Silabus — Pertemuan 7 | Level BASIC</div>
+  <div class="pertemuan-header">
+    <div class="pertemuan-num">07</div>
+    <div>
+      <span class="pertemuan-level">BASIC</span>
+      <div class="pertemuan-name">Creative Content Production & AI Assistance</div>
+    </div>
+    <div class="pertemuan-dur">120 Menit</div>
+  </div>
+
+  <div class="section-title">Tujuan Pembelajaran</div>
+  <p>Peserta mampu memproduksi konten kreatif berkualitas menggunakan tools digital dan memanfaatkan AI secara produktif dan etis untuk meningkatkan efisiensi produksi konten.</p>
+
+  <div class="two-col">
+    <div>
+      <div class="sub-title">Materi Utama</div>
+      <ul><li>Prinsip desain visual: komposisi, warna, tipografi untuk konten digital</li><li>Produksi konten foto produk: pencahayaan dan komposisi dasar</li><li>Editing video pendek dengan CapCut: template, efek, auto-caption</li><li>AI untuk riset ide konten dan tren</li><li>AI untuk copywriting: prompt engineering dasar</li><li>AI content workflow: dari ide hingga publish lebih cepat</li><li>Etika penggunaan AI: disclosure, orisinalitas, dan akurasi informasi</li></ul>
+    </div>
+    <div>
+      <div class="sub-title">Aktivitas Praktik</div>
+      <ul><li>Workshop desain: buat 1 feed post, 1 carousel, dan 1 story di Canva</li><li>Produksi dan edit 1 video TikTok/Reels menggunakan CapCut</li><li>Praktik AI prompting: buat 10 ide konten dengan ChatGPT dalam 5 menit</li></ul>
+      <div class="sub-title">Tools</div>
+      <span class="tool-badge">Canva</span><span class="tool-badge">CapCut</span><span class="tool-badge">ChatGPT</span><span class="tool-badge">Claude AI</span><span class="tool-badge">Midjourney</span>
+      <div class="sub-title" style="margin-top:3mm;">Output Peserta</div>
+      <span class="output-badge">3 Konten Visual Siap Upload</span><span class="output-badge">1 Video Pendek Edited</span><span class="output-badge">AI Prompt Library</span>
+    </div>
+  </div>
+
+  <div class="section-title">Studi Kasus</div>
+  <div class="info-box"><p>Analisis bagaimana brand UMKM lokal menggunakan AI dan Canva untuk memproduksi konten berkualitas tinggi tanpa tim kreatif besar, dan bagaimana hal ini meningkatkan konsistensi posting mereka 3x lipat.</p></div>
+
+  <div class="section-title">Tugas Peserta</div>
+  <p>Produksi 1 paket konten untuk 1 platform pilihan: 1 carousel post (5 slide), 1 story, dan 1 video pendek 30–60 detik. Semua harus konsisten dengan brand identity yang sudah dibuat.</p>
+
+  <div class="section-title">Evaluasi Mentor</div>
+  <p>Mentor menilai kualitas visual (komposisi, warna, tipografi), konsistensi dengan brand identity, kualitas video (hook, editing, caption), dan pemahaman peserta tentang etika penggunaan AI.</p>
+
+  <div class="pg-footer">Halaman 13</div>
+</section>
+
+<section class="page">
+  <div class="pg-header">Silabus — Pertemuan 8 | Level BASIC</div>
+  <div class="pertemuan-header">
+    <div class="pertemuan-num">08</div>
+    <div>
+      <span class="pertemuan-level">BASIC</span>
+      <div class="pertemuan-name">Mini Digital Campaign Project</div>
+    </div>
+    <div class="pertemuan-dur">120 Menit</div>
+  </div>
+
+  <div class="section-title">Tujuan Pembelajaran</div>
+  <p>Peserta mampu mengintegrasikan semua materi Level Basic dalam sebuah mini campaign yang terstruktur, mempresentasikan strategi, dan melakukan analisis hasil sederhana.</p>
+
+  <div class="two-col">
+    <div>
+      <div class="sub-title">Materi Utama</div>
+      <ul><li>Struktur campaign digital: objective, target, message, channel, timeline</li><li>KPI dasar campaign: Reach, Impression, Engagement, Click</li><li>Brief kreatif: cara mendokumentasikan ide campaign</li><li>Publishing dan distribusi konten campaign</li><li>Analisa hasil: membaca data dan menarik insight</li><li>Presentasi project: cara menyampaikan strategi secara profesional</li></ul>
+    </div>
+    <div>
+      <div class="sub-title">Aktivitas Praktik</div>
+      <ul><li>Menyusun proposal mini campaign untuk bisnis pilihan</li><li>Produksi 3–5 konten campaign siap publish</li><li>Presentasi campaign di hadapan mentor (10 menit per peserta)</li><li>Peer feedback: memberikan umpan balik konstruktif antar peserta</li></ul>
+      <div class="sub-title">Tools</div>
+      <span class="tool-badge">Canva</span><span class="tool-badge">CapCut</span><span class="tool-badge">ChatGPT</span><span class="tool-badge">Google Slides</span>
+      <div class="sub-title" style="margin-top:3mm;">Output Peserta</div>
+      <span class="output-badge">Mini Campaign Proposal</span><span class="output-badge">3–5 Konten Campaign</span><span class="output-badge">Presentasi Slide</span>
+    </div>
+  </div>
+
+  <div class="section-title">Studi Kasus</div>
+  <div class="info-box"><p>Review kampanye viral #MulaiDariKita dari Bukalapak: bagaimana campaign digital sederhana dengan pesan yang kuat dapat menjangkau jutaan orang secara organik. Analisis struktur, pesan, eksekusi kreatif, dan dampaknya.</p></div>
+
+  <div class="section-title">Tugas Peserta</div>
+  <p>Finalisasi Mini Campaign Project: proposal lengkap (latar belakang, tujuan, target, pesan utama, rencana konten, KPI) dan minimal 3 konten yang sudah diproduksi. Presentasikan di hadapan mentor.</p>
+
+  <div class="section-title">Evaluasi Mentor</div>
+  <p>Mentor menilai kelengkapan dan logika proposal, kualitas konten yang diproduksi, kreativitas eksekusi, kemampuan presentasi, dan kemampuan peserta menjawab pertanyaan dengan percaya diri.</p>
+
+  <div class="pg-footer">Halaman 14</div>
+</section>
+
+<!-- SILABUS INTERMEDIATE -->
+<section class="page">
+  <div class="pg-header">D. Silabus — Level Intermediate</div>
+  <div class="chapter-header">
+    <div class="chapter-label">Bagian D — Level Intermediate</div>
+    <div class="chapter-title">Silabus Level <span class="accent">Intermediate</span></div>
+  </div>
+
+  <div class="teal-box">
+    <span class="box-label">Fokus Level Intermediate</span>
+    Peserta mampu membuat strategi pemasaran digital, meningkatkan traffic, mengoptimasi funnel, dan menjalankan campaign berbayar. Output akhir: <strong>Digital Marketing Campaign Plan</strong>.
+  </div>
+
+  <div class="section-title">Ringkasan 8 Pertemuan — Level Intermediate</div>
+  <table>
+    <thead>
+      <tr><th style="width:8%">Ptm</th><th style="width:32%">Topik</th><th style="width:30%">Materi Utama</th><th style="width:14%">Tools</th><th style="width:16%">Output</th></tr>
+    </thead>
+    <tbody>
+      <tr><td class="bold" style="text-align:center">09</td><td>Marketing Funnel & Customer Journey</td><td>TOFU/MOFU/BOFU, touchpoints, retargeting</td><td>Miro, Canva, Notion</td><td>Funnel Map + Journey Doc</td></tr>
+      <tr><td class="bold" style="text-align:center">10</td><td>Advanced Content Strategy</td><td>STEPPS framework, community building, distribution</td><td>ChatGPT, Buffer, Canva</td><td>3 Growth Content Drafts</td></tr>
+      <tr><td class="bold" style="text-align:center">11</td><td>SEO & Website Optimization</td><td>Keyword research, on-page SEO, local SEO</td><td>Google Search Console, Ubersuggest</td><td>30 Keyword Sheet + SEO Audit</td></tr>
+      <tr><td class="bold" style="text-align:center">12</td><td>Landing Page & Conversion Optimization</td><td>Anatomi landing page, lead magnet, CRO</td><td>Carrd, Canva, ChatGPT</td><td>Landing Page Live</td></tr>
+      <tr><td class="bold" style="text-align:center">13</td><td>Meta Ads Fundamental</td><td>Campaign structure, targeting, creative, pixel</td><td>Meta Ads Manager, Canva</td><td>1 Meta Campaign + 3 Creative</td></tr>
+      <tr><td class="bold" style="text-align:center">14</td><td>Google Ads Fundamental</td><td>Search Ads, keyword match types, RSA, bidding</td><td>Google Ads, Keyword Planner</td><td>1 Google Search Campaign</td></tr>
+      <tr><td class="bold" style="text-align:center">15</td><td>CRM, Affiliate Marketing & AI Automation</td><td>Email marketing, affiliate ecosystem, AI workflow</td><td>Mailchimp, ManyChat, ChatGPT</td><td>Email Sequence + Affiliate Active</td></tr>
+      <tr><td class="bold" style="text-align:center">16</td><td>Campaign Analytics & Presentation</td><td>KPI, GA4, reporting, integrated campaign</td><td>Google Analytics 4, Looker Studio</td><td>Campaign Plan Presentation</td></tr>
+    </tbody>
+  </table>
+
+  <div class="pg-footer">Halaman 19</div>
+</section>
+
+<section class="page">
+  <div class="pg-header">Silabus — Pertemuan 9 | Level INTERMEDIATE</div>
+  <div class="pertemuan-header">
+    <div class="pertemuan-num">09</div>
+    <div>
+      <span class="pertemuan-level">INTERMEDIATE</span>
+      <div class="pertemuan-name">Marketing Funnel & Customer Journey</div>
+    </div>
+    <div class="pertemuan-dur">120 Menit</div>
+  </div>
+
+  <div class="section-title">Tujuan Pembelajaran</div>
+  <p>Peserta memahami konsep marketing funnel secara mendalam dan mampu merancang strategi konten yang tepat untuk setiap tahapan perjalanan konsumen.</p>
+
+  <div class="two-col">
+    <div>
+      <div class="sub-title">Materi Utama</div>
+      <ul><li>Marketing Funnel: TOFU, MOFU, BOFU — strategi dan konten per tahap</li><li>Customer Journey Mapping: touchpoints dari awareness hingga advocacy</li><li>Micro-moments: kapan konsumen siap menerima pesan marketing</li><li>Strategi konten per tahap funnel: awareness vs conversion</li><li>Funnel analytics: mengukur efektivitas setiap tahap</li><li>Retargeting sebagai strategi bottom-of-funnel</li></ul>
+    </div>
+    <div>
+      <div class="sub-title">Aktivitas Praktik</div>
+      <ul><li>Pemetaan marketing funnel untuk bisnis pilihan secara detail</li><li>Identifikasi konten yang tepat untuk setiap tahap funnel</li><li>Membuat customer journey map visual menggunakan template</li></ul>
+      <div class="sub-title">Tools</div>
+      <span class="tool-badge">Miro</span><span class="tool-badge">Canva</span><span class="tool-badge">Notion</span><span class="tool-badge">Google Slides</span>
+      <div class="sub-title" style="margin-top:3mm;">Output Peserta</div>
+      <span class="output-badge">Marketing Funnel Map</span><span class="output-badge">Customer Journey Document</span>
+    </div>
+  </div>
+
+  <div class="section-title">Studi Kasus</div>
+  <div class="info-box"><p>Analisis strategi funnel Shopee dalam mengakuisisi pengguna baru: bagaimana mereka menggunakan konten organik untuk awareness, affiliate untuk consideration, dan flash sale untuk konversi. Peserta mengidentifikasi konten yang digunakan di setiap tahap.</p></div>
+
+  <div class="section-title">Tugas Peserta</div>
+  <p>Rancang marketing funnel lengkap untuk bisnis pilihan: identifikasi persona, petakan touchpoints di setiap tahap, tentukan jenis konten yang paling efektif per tahap, dan buat visual funnel yang presentable.</p>
+
+  <div class="section-title">Evaluasi Mentor</div>
+  <p>Mentor menilai pemahaman konsep funnel, ketepatan penempatan konten di setiap tahap, logika customer journey, dan kelayakan strategi untuk dieksekusi.</p>
+
+  <div class="pg-footer">Halaman 20</div>
+</section>
+
+<section class="page">
+  <div class="pg-header">Silabus — Pertemuan 10 | Level INTERMEDIATE</div>
+  <div class="pertemuan-header">
+    <div class="pertemuan-num">10</div>
+    <div>
+      <span class="pertemuan-level">INTERMEDIATE</span>
+      <div class="pertemuan-name">Advanced Content Strategy</div>
+    </div>
+    <div class="pertemuan-dur">120 Menit</div>
+  </div>
+
+  <div class="section-title">Tujuan Pembelajaran</div>
+  <p>Peserta mampu merancang strategi konten tingkat lanjut yang memanfaatkan psikologi konten, membangun komunitas, dan mendistribusikan konten secara optimal untuk pertumbuhan organik.</p>
+
+  <div class="two-col">
+    <div>
+      <div class="sub-title">Materi Utama</div>
+      <ul><li>Content Psychology: mengapa orang share, save, dan engage konten</li><li>Viral Framework: STEPPS (Social Currency, Triggers, Emotion, Public, Practical Value, Stories)</li><li>Community Building melalui konten: membangun audiens loyal</li><li>Content Distribution Strategy: owned, earned, dan paid channels</li><li>Growth Content: konten yang dirancang untuk pertumbuhan</li><li>Content Repurposing lanjutan: satu konten untuk semua platform</li></ul>
+    </div>
+    <div>
+      <div class="sub-title">Aktivitas Praktik</div>
+      <ul><li>Analisis 5 konten viral di niche pilihan menggunakan STEPPS framework</li><li>Merancang 3 konten dengan potensi viral berdasarkan framework</li><li>Membuat distribution plan untuk 1 konten di berbagai platform</li></ul>
+      <div class="sub-title">Tools</div>
+      <span class="tool-badge">ChatGPT</span><span class="tool-badge">Canva</span><span class="tool-badge">Buffer</span><span class="tool-badge">Notion</span>
+      <div class="sub-title" style="margin-top:3mm;">Output Peserta</div>
+      <span class="output-badge">Viral Content Analysis Report</span><span class="output-badge">3 Growth Content Drafts</span><span class="output-badge">Distribution Plan</span>
+    </div>
+  </div>
+
+  <div class="section-title">Studi Kasus</div>
+  <div class="info-box"><p>Analisis konten viral Ria Ricis dan bagaimana content psychology diterapkan dalam setiap kontennya: apa yang membuat penontonnya merasa perlu share, bagaimana komunitas dibangun, dan strategi distribusi yang digunakan.</p></div>
+
+  <div class="section-title">Tugas Peserta</div>
+  <p>Buat 3 konten dengan target viral menggunakan STEPPS framework. Sertakan brief untuk setiap konten: target emosi yang dipicu, social currency yang ditawarkan, dan call to share yang tersirat.</p>
+
+  <div class="section-title">Evaluasi Mentor</div>
+  <p>Mentor menilai pemahaman content psychology, aplikasi framework yang tepat, kreativitas ide konten, dan potensi pertumbuhan dari strategi distribusi yang diusulkan.</p>
+
+  <div class="pg-footer">Halaman 21</div>
+</section>
+
+<section class="page">
+  <div class="pg-header">Silabus — Pertemuan 11 | Level INTERMEDIATE</div>
+  <div class="pertemuan-header">
+    <div class="pertemuan-num">11</div>
+    <div>
+      <span class="pertemuan-level">INTERMEDIATE</span>
+      <div class="pertemuan-name">SEO & Website Optimization</div>
+    </div>
+    <div class="pertemuan-dur">120 Menit</div>
+  </div>
+
+  <div class="section-title">Tujuan Pembelajaran</div>
+  <p>Peserta memahami cara kerja mesin pencari, mampu melakukan riset keyword yang efektif, dan mengoptimalkan konten website untuk mendapatkan traffic organik yang berkualitas.</p>
+
+  <div class="two-col">
+    <div>
+      <div class="sub-title">Materi Utama</div>
+      <ul><li>Cara kerja mesin pencari: crawling, indexing, ranking</li><li>Keyword Research: jenis keyword, search intent, tools riset</li><li>On-Page SEO: title tag, meta description, heading, keyword placement</li><li>Technical SEO overview: page speed, mobile-first, Core Web Vitals</li><li>SEO Content Writing: cara menulis konten yang disukai Google sekaligus pembaca</li><li>Local SEO: Google Business Profile untuk bisnis lokal</li></ul>
+    </div>
+    <div>
+      <div class="sub-title">Aktivitas Praktik</div>
+      <ul><li>Riset 30 keyword untuk niche pilihan menggunakan Ubersuggest</li><li>Audit SEO on-page 1 halaman website atau blog</li><li>Optimasi Google Business Profile (bagi yang punya bisnis)</li></ul>
+      <div class="sub-title">Tools</div>
+      <span class="tool-badge">Google Search Console</span><span class="tool-badge">Ubersuggest</span><span class="tool-badge">Google Keyword Planner</span><span class="tool-badge">PageSpeed Insights</span>
+      <div class="sub-title" style="margin-top:3mm;">Output Peserta</div>
+      <span class="output-badge">30 Keyword Research Sheet</span><span class="output-badge">SEO On-Page Audit</span><span class="output-badge">Keyword Content Map</span>
+    </div>
+  </div>
+
+  <div class="section-title">Studi Kasus</div>
+  <div class="info-box"><p>Analisis strategi SEO Ruangguru yang berhasil mendominasi halaman pertama Google untuk ratusan kata kunci edukatif dalam waktu singkat. Peserta mengidentifikasi pola konten SEO yang digunakan dan cara mereplikasinya.</p></div>
+
+  <div class="section-title">Tugas Peserta</div>
+  <p>Lakukan riset keyword untuk bisnis/niche pilihan Anda: temukan 30 keyword, kategorikan berdasarkan search intent, prioritaskan berdasarkan volume dan kesulitan, dan buat keyword map ke halaman yang akan dibuat.</p>
+
+  <div class="section-title">Evaluasi Mentor</div>
+  <p>Mentor menilai kemampuan riset keyword, pemahaman search intent, kualitas on-page optimization, dan kelayakan strategi SEO yang diusulkan.</p>
+
+  <div class="pg-footer">Halaman 22</div>
+</section>
+
+<section class="page">
+  <div class="pg-header">Silabus — Pertemuan 12 | Level INTERMEDIATE</div>
+  <div class="pertemuan-header">
+    <div class="pertemuan-num">12</div>
+    <div>
+      <span class="pertemuan-level">INTERMEDIATE</span>
+      <div class="pertemuan-name">Landing Page & Conversion Optimization</div>
+    </div>
+    <div class="pertemuan-dur">120 Menit</div>
+  </div>
+
+  <div class="section-title">Tujuan Pembelajaran</div>
+  <p>Peserta memahami prinsip desain landing page yang efektif, mampu membuat landing page sederhana, dan menerapkan strategi optimasi konversi dasar.</p>
+
+  <div class="two-col">
+    <div>
+      <div class="sub-title">Materi Utama</div>
+      <ul><li>Anatomi landing page yang mengkonversi: header, hero, social proof, CTA</li><li>Lead Magnet: cara menarik prospek dengan konten gratis bernilai</li><li>CTA Strategy: wording, warna, penempatan yang optimal</li><li>Sales Funnel untuk landing page: squeeze page, bridge page, sales page</li><li>Conversion Rate Optimization (CRO) dasar</li><li>Tools pembuatan landing page: Carrd, WordPress, Notion</li></ul>
+    </div>
+    <div>
+      <div class="sub-title">Aktivitas Praktik</div>
+      <ul><li>Analisis 3 landing page brand terkenal: apa yang membuat mereka efektif?</li><li>Membuat wireframe landing page untuk produk pilihan</li><li>Membuat landing page sederhana menggunakan Carrd atau Google Sites</li></ul>
+      <div class="sub-title">Tools</div>
+      <span class="tool-badge">Carrd</span><span class="tool-badge">Canva</span><span class="tool-badge">Google Sites</span><span class="tool-badge">ChatGPT</span>
+      <div class="sub-title" style="margin-top:3mm;">Output Peserta</div>
+      <span class="output-badge">Landing Page Wireframe</span><span class="output-badge">Landing Page Live (Link)</span>
+    </div>
+  </div>
+
+  <div class="section-title">Studi Kasus</div>
+  <div class="info-box"><p>Analisis landing page sebuah course online Indonesia yang berhasil meningkatkan konversi dari 1.5% menjadi 4.8% hanya dengan perubahan copywriting headline, penambahan social proof, dan penyederhanaan CTA.</p></div>
+
+  <div class="section-title">Tugas Peserta</div>
+  <p>Buat landing page untuk 1 produk/jasa Anda menggunakan tools yang dipelajari. Landing page harus memiliki: headline yang kuat, deskripsi manfaat (bukan fitur), social proof/testimoni, dan CTA yang jelas.</p>
+
+  <div class="section-title">Evaluasi Mentor</div>
+  <p>Mentor menilai struktur landing page, kualitas copywriting, kejelasan value proposition, kekuatan CTA, dan tingkat profesionalisme tampilan visual.</p>
+
+  <div class="pg-footer">Halaman 23</div>
+</section>
+
+<section class="page">
+  <div class="pg-header">Silabus — Pertemuan 13 | Level INTERMEDIATE</div>
+  <div class="pertemuan-header">
+    <div class="pertemuan-num">13</div>
+    <div>
+      <span class="pertemuan-level">INTERMEDIATE</span>
+      <div class="pertemuan-name">Meta Ads Fundamental</div>
+    </div>
+    <div class="pertemuan-dur">120 Menit</div>
+  </div>
+
+  <div class="section-title">Tujuan Pembelajaran</div>
+  <p>Peserta memahami ekosistem iklan Meta (Facebook & Instagram), mampu membuat campaign iklan dari nol, dan memahami cara targeting audiens yang tepat untuk hasil optimal.</p>
+
+  <div class="two-col">
+    <div>
+      <div class="sub-title">Materi Utama</div>
+      <ul><li>Meta Ads Manager: struktur Campaign → Ad Set → Ad</li><li>Campaign objectives: Awareness, Traffic, Engagement, Leads, Sales</li><li>Targeting: Core Audience, Custom Audience, Lookalike Audience</li><li>Creative formats: Single Image, Carousel, Video, Story</li><li>Facebook Pixel: setup dan fungsi untuk tracking dan retargeting</li><li>Budget management: CBO vs ABO, daily vs lifetime budget</li></ul>
+    </div>
+    <div>
+      <div class="sub-title">Aktivitas Praktik</div>
+      <ul><li>Eksplorasi Meta Ads Manager: memahami seluruh menu dan fungsinya</li><li>Membuat 1 campaign Meta Ads dari nol: objective, targeting, creative</li><li>Desain 3 variasi ad creative menggunakan Canva</li></ul>
+      <div class="sub-title">Tools</div>
+      <span class="tool-badge">Meta Ads Manager</span><span class="tool-badge">Facebook Pixel Helper</span><span class="tool-badge">Canva</span><span class="tool-badge">ChatGPT</span>
+      <div class="sub-title" style="margin-top:3mm;">Output Peserta</div>
+      <span class="output-badge">1 Meta Ads Campaign Setup</span><span class="output-badge">3 Ad Creative Assets</span><span class="output-badge">Campaign Report</span>
+    </div>
+  </div>
+
+  <div class="section-title">Studi Kasus</div>
+  <div class="info-box"><p>Analisis strategi Meta Ads UMKM fashion lokal yang berhasil mencapai ROAS 5x dengan budget Rp 500 ribu per hari: bagaimana mereka memilih objective, membangun custom audience dari database pelanggan, dan membuat creative ads yang scroll-stopping.</p></div>
+
+  <div class="section-title">Tugas Peserta</div>
+  <p>Buat proposal kampanye Meta Ads untuk bisnis pilihan: tentukan objective, buat 3 level targeting (core, custom, lookalike), buat 3 variasi creative brief, dan simulasikan alokasi budget untuk 2 minggu.</p>
+
+  <div class="section-title">Evaluasi Mentor</div>
+  <p>Mentor menilai ketepatan pemilihan objective, kedalaman strategi targeting, kualitas brief creative, dan logika alokasi budget yang diusulkan.</p>
+
+  <div class="pg-footer">Halaman 24</div>
+</section>
+
+<section class="page">
+  <div class="pg-header">Silabus — Pertemuan 14 | Level INTERMEDIATE</div>
+  <div class="pertemuan-header">
+    <div class="pertemuan-num">14</div>
+    <div>
+      <span class="pertemuan-level">INTERMEDIATE</span>
+      <div class="pertemuan-name">Google Ads Fundamental</div>
+    </div>
+    <div class="pertemuan-dur">120 Menit</div>
+  </div>
+
+  <div class="section-title">Tujuan Pembelajaran</div>
+  <p>Peserta memahami cara kerja Google Ads, mampu membuat campaign Search Ads yang terstruktur, dan menguasai strategi keyword dan penulisan iklan pencarian yang efektif.</p>
+
+  <div class="two-col">
+    <div>
+      <div class="sub-title">Materi Utama</div>
+      <ul><li>Jenis kampanye Google Ads: Search, Display, YouTube, Shopping, PMax</li><li>Struktur akun: Campaign → Ad Group → Keywords → Ads</li><li>Keyword Match Types: Broad, Phrase, Exact — kapan menggunakan apa</li><li>Penulisan Responsive Search Ads (RSA) yang efektif</li><li>Bidding strategy: Manual CPC, Smart Bidding, Target CPA</li><li>Negative keywords: mengapa krusial untuk efisiensi budget</li><li>Quality Score dan cara meningkatkannya</li></ul>
+    </div>
+    <div>
+      <div class="sub-title">Aktivitas Praktik</div>
+      <ul><li>Setup akun Google Ads dan eksplorasi fitur-fiturnya</li><li>Membuat 1 campaign Search Ads dengan struktur yang benar</li><li>Riset dan seleksi keyword menggunakan Google Keyword Planner</li></ul>
+      <div class="sub-title">Tools</div>
+      <span class="tool-badge">Google Ads</span><span class="tool-badge">Google Keyword Planner</span><span class="tool-badge">Google Tag Manager</span>
+      <div class="sub-title" style="margin-top:3mm;">Output Peserta</div>
+      <span class="output-badge">1 Google Ads Search Campaign</span><span class="output-badge">Keyword List dengan Match Types</span><span class="output-badge">Ad Copy Variations</span>
+    </div>
+  </div>
+
+  <div class="section-title">Studi Kasus</div>
+  <div class="info-box"><p>Analisis strategi Google Ads sebuah konveksi Bandung yang menggunakan long-tail keywords spesifik untuk mendapatkan leads berkualitas tinggi dengan CPA yang sangat rendah dibandingkan kompetitor yang mengincar keyword generik.</p></div>
+
+  <div class="section-title">Tugas Peserta</div>
+  <p>Buat struktur kampanye Google Search Ads untuk bisnis pilihan: campaign structure (minimal 2 ad group), 10 keyword per ad group dengan match types yang tepat, 2 variasi RSA, dan daftar 10 negative keywords.</p>
+
+  <div class="section-title">Evaluasi Mentor</div>
+  <p>Mentor menilai struktur campaign yang dibuat, ketepatan match type keyword, kualitas penulisan ad copy RSA, dan relevansi negative keywords yang dipilih.</p>
+
+  <div class="pg-footer">Halaman 25</div>
+</section>
+
+<section class="page">
+  <div class="pg-header">Silabus — Pertemuan 15 | Level INTERMEDIATE</div>
+  <div class="pertemuan-header">
+    <div class="pertemuan-num">15</div>
+    <div>
+      <span class="pertemuan-level">INTERMEDIATE</span>
+      <div class="pertemuan-name">CRM, Affiliate Marketing & AI Automation</div>
+    </div>
+    <div class="pertemuan-dur">120 Menit</div>
+  </div>
+
+  <div class="section-title">Tujuan Pembelajaran</div>
+  <p>Peserta memahami cara membangun sistem hubungan pelanggan, merancang program affiliate yang efektif, dan memanfaatkan AI untuk mengotomatisasi workflow marketing.</p>
+
+  <div class="two-col">
+    <div>
+      <div class="sub-title">Materi Utama</div>
+      <ul><li>CRM dasar: customer database dan pengelolaan hubungan pelanggan</li><li>Email Marketing: struktur, segmentasi, dan personalisasi</li><li>Welcome sequence dan drip campaign menggunakan Mailchimp</li><li>Affiliate Marketing Ecosystem: advertiser, publisher, network</li><li>Platform affiliate Indonesia: Shopee, Tokopedia, TikTok, Involve Asia</li><li>AI Automation Workflow: mengotomatisasi tugas marketing berulang</li></ul>
+    </div>
+    <div>
+      <div class="sub-title">Aktivitas Praktik</div>
+      <ul><li>Setup akun Mailchimp dan buat welcome email series 3 email</li><li>Daftar program affiliate di 1 platform pilihan</li><li>Buat 5 marketing prompt untuk AI yang dapat digunakan kembali</li></ul>
+      <div class="sub-title">Tools</div>
+      <span class="tool-badge">Mailchimp</span><span class="tool-badge">Shopee Affiliate</span><span class="tool-badge">ChatGPT</span><span class="tool-badge">Claude AI</span><span class="tool-badge">ManyChat</span>
+      <div class="sub-title" style="margin-top:3mm;">Output Peserta</div>
+      <span class="output-badge">3-Email Welcome Sequence</span><span class="output-badge">Affiliate Account Active</span><span class="output-badge">5 AI Prompt Library</span>
+    </div>
+  </div>
+
+  <div class="section-title">Studi Kasus</div>
+  <div class="info-box"><p>Analisis sistem automation email Ruangguru dalam onboarding pengguna baru: bagaimana series email 7 hari berhasil mengkonversi 35% trial user menjadi pengguna berbayar melalui personalisasi konten berdasarkan perilaku di aplikasi.</p></div>
+
+  <div class="section-title">Tugas Peserta</div>
+  <p>Buat sistem email marketing sederhana: welcome email (hari ke-1), nurturing email (hari ke-3), dan conversion email (hari ke-7) untuk bisnis pilihan. Sertakan subject line dan body copy lengkap.</p>
+
+  <div class="section-title">Evaluasi Mentor</div>
+  <p>Mentor menilai kualitas subject line, personalisasi konten email, logika sequence (apakah setiap email punya tujuan yang jelas), dan relevansi program affiliate yang dipilih.</p>
+
+  <div class="pg-footer">Halaman 26</div>
+</section>
+
+<section class="page">
+  <div class="pg-header">Silabus — Pertemuan 16 | Level INTERMEDIATE</div>
+  <div class="pertemuan-header">
+    <div class="pertemuan-num">16</div>
+    <div>
+      <span class="pertemuan-level">INTERMEDIATE</span>
+      <div class="pertemuan-name">Campaign Analytics & Presentation</div>
+    </div>
+    <div class="pertemuan-dur">120 Menit</div>
+  </div>
+
+  <div class="section-title">Tujuan Pembelajaran</div>
+  <p>Peserta mampu menganalisis data kampanye digital, menyusun laporan performa yang informatif, dan mempresentasikan strategi digital marketing secara profesional di hadapan panel.</p>
+
+  <div class="two-col">
+    <div>
+      <div class="sub-title">Materi Utama</div>
+      <ul><li>KPI Digital Marketing: Reach, Impression, CTR, CPC, CPM, ROAS, CAC</li><li>Google Analytics 4: laporan akuisisi, engagement, dan konversi dasar</li><li>Social Media Analytics: membaca data native platform</li><li>Menyusun marketing report yang mudah dipahami</li><li>Integrated Campaign Plan: menggabungkan semua channel dalam satu strategi</li><li>Presentasi strategi: cara storytelling data yang persuasif</li></ul>
+    </div>
+    <div>
+      <div class="sub-title">Aktivitas Praktik</div>
+      <ul><li>Analisis data kampanye menggunakan Google Analytics 4 demo account</li><li>Menyusun campaign analytics report 1 halaman</li><li>Mempresentasikan Digital Campaign Plan kepada panel mentor</li></ul>
+      <div class="sub-title">Tools</div>
+      <span class="tool-badge">Google Analytics 4</span><span class="tool-badge">Google Looker Studio</span><span class="tool-badge">Canva</span><span class="tool-badge">Google Slides</span>
+      <div class="sub-title" style="margin-top:3mm;">Output Peserta</div>
+      <span class="output-badge">Campaign Analytics Report</span><span class="output-badge">Digital Campaign Presentation</span><span class="output-badge">GA4 Dashboard Setup</span>
+    </div>
+  </div>
+
+  <div class="section-title">Studi Kasus</div>
+  <div class="info-box"><p>Analisis bagaimana tim marketing brand F&B menggunakan data analytics untuk mengidentifikasi bahwa 80% konversi berasal dari TikTok, bukan Instagram seperti yang diasumsikan sebelumnya — dan bagaimana insight ini mengubah alokasi budget mereka.</p></div>
+
+  <div class="section-title">Tugas Peserta</div>
+  <p>Susun Digital Marketing Campaign Plan lengkap untuk Level Intermediate: situasi analisis, target KPI, strategi per channel (konten organik, SEO, email, paid ads), timeline 1 bulan, dan proyeksi hasil. Presentasikan dalam 15 menit.</p>
+
+  <div class="section-title">Evaluasi Mentor</div>
+  <p>Mentor menilai kualitas data analysis, ketajaman insight, logika strategi multi-channel, alokasi budget yang realistis, dan kemampuan presentasi serta menjawab pertanyaan.</p>
+
+  <div class="pg-footer">Halaman 27</div>
+</section>
+
+<!-- SILABUS ADVANCE -->
+<section class="page">
+  <div class="pg-header">E. Silabus — Level Advance</div>
+  <div class="chapter-header">
+    <div class="chapter-label">Bagian E — Level Advance</div>
+    <div class="chapter-title">Silabus Level <span class="accent">Advance</span></div>
+  </div>
+
+  <div class="accent-box">
+    <span class="box-label">Fokus Level Advance</span>
+    Mempersiapkan peserta menjadi Digital Marketing Specialist, Freelancer, Digital Entrepreneur, atau Marketing Professional yang mampu mengambil keputusan berbasis data dan beradaptasi dengan teknologi terbaru. Output akhir: <strong>Professional Digital Marketing Portfolio</strong>.
+  </div>
+
+  <div class="section-title">Ringkasan 8 Pertemuan — Level Advance</div>
+  <table>
+    <thead>
+      <tr><th style="width:8%">Ptm</th><th style="width:32%">Topik</th><th style="width:30%">Materi Utama</th><th style="width:14%">Tools</th><th style="width:16%">Output</th></tr>
+    </thead>
+    <tbody>
+      <tr><td class="bold" style="text-align:center">17</td><td>Growth Marketing Strategy</td><td>AARRR, growth hacking, acquisition, retention</td><td>GA4, Notion, Miro</td><td>Growth Strategy Doc</td></tr>
+      <tr><td class="bold" style="text-align:center">18</td><td>Advanced Branding & Market Positioning</td><td>Brand strategy, positioning, reputation management</td><td>Canva, ChatGPT</td><td>Brand Strategy Document</td></tr>
+      <tr><td class="bold" style="text-align:center">19</td><td>Advanced SEO & SEM Strategy</td><td>Technical SEO, topic clusters, PMax, E-E-A-T</td><td>Google Search Console, Screaming Frog</td><td>Technical SEO Audit + Topic Clusters</td></tr>
+      <tr><td class="bold" style="text-align:center">20</td><td>Advanced Ads Optimization & Scaling</td><td>A/B testing, scaling strategy, retargeting funnel</td><td>Google Ads, Meta Ads Manager</td><td>A/B Test Framework + Scaling Plan</td></tr>
+      <tr><td class="bold" style="text-align:center">21</td><td>Marketing Analytics & Data Intelligence</td><td>GA4 lanjutan, Looker Studio, attribution, cohort</td><td>GA4, Looker Studio, GTM</td><td>Analytics Dashboard + Report</td></tr>
+      <tr><td class="bold" style="text-align:center">22</td><td>Marketing Automation & AI System</td><td>Automation workflow, CRM, AI content system</td><td>HubSpot, Mailchimp, ManyChat</td><td>Automation System + AI Workflow</td></tr>
+      <tr><td class="bold" style="text-align:center">23</td><td>Digital Career, Entrepreneurship & Partnership</td><td>Freelancer system, pricing, proposal, partnership</td><td>Canva, Notion, Google Docs</td><td>Rate Card + Client Proposal</td></tr>
+      <tr><td class="bold" style="text-align:center">24</td><td>Integrated Digital Marketing Final Project</td><td>Full campaign, budget sim, execution plan, presentasi</td><td>Canva, Google Slides</td><td>Final Campaign + Portfolio</td></tr>
+    </tbody>
+  </table>
+
+  <div class="pg-footer">Halaman 32</div>
+</section>
+
+<section class="page">
+  <div class="pg-header">Silabus — Pertemuan 17 | Level ADVANCE</div>
+  <div class="pertemuan-header">
+    <div class="pertemuan-num">17</div>
+    <div>
+      <span class="pertemuan-level">ADVANCE</span>
+      <div class="pertemuan-name">Growth Marketing Strategy</div>
+    </div>
+    <div class="pertemuan-dur">120 Menit</div>
+  </div>
+
+  <div class="section-title">Tujuan Pembelajaran</div>
+  <p>Peserta mampu merancang strategi pertumbuhan bisnis berbasis digital yang menyeluruh menggunakan framework growth hacking dan model AARRR.</p>
+
+  <div class="two-col">
+    <div>
+      <div class="sub-title">Materi Utama</div>
+      <ul><li>Growth Marketing vs Traditional Marketing: mindset dan pendekatan berbeda</li><li>AARRR Framework: Acquisition, Activation, Retention, Revenue, Referral</li><li>Growth Model: Product-Market Fit sebagai fondasi growth</li><li>Acquisition Strategy: organic, paid, referral, viral growth</li><li>Activation: mengubah pengunjung baru menjadi pengguna aktif</li><li>Retention & Revenue: strategi monetisasi dan loyalitas jangka panjang</li></ul>
+    </div>
+    <div>
+      <div class="sub-title">Aktivitas Praktik</div>
+      <ul><li>Audit growth current bisnis menggunakan AARRR framework</li><li>Identifikasi growth lever terbesar dan 3 eksperimen yang bisa dilakukan</li><li>Menyusun Growth Experiment Log: hypothesis, metric, result</li></ul>
+      <div class="sub-title">Tools</div>
+      <span class="tool-badge">Mixpanel</span><span class="tool-badge">Google Analytics 4</span><span class="tool-badge">Notion</span><span class="tool-badge">Miro</span>
+      <div class="sub-title" style="margin-top:3mm;">Output Peserta</div>
+      <span class="output-badge">AARRR Business Audit</span><span class="output-badge">Growth Strategy Document</span><span class="output-badge">3 Growth Experiments</span>
+    </div>
+  </div>
+
+  <div class="section-title">Studi Kasus</div>
+  <div class="info-box"><p>Analisis growth strategy Gojek dalam 3 tahun pertama: bagaimana mereka menggunakan referral program, viral loops, dan aggressive acquisition untuk mendominasi pasar ride-hailing Indonesia sebelum ekspansi regional.</p></div>
+
+  <div class="section-title">Tugas Peserta</div>
+  <p>Buat Growth Strategy Document untuk bisnis pilihan: identifikasi current state di setiap tahap AARRR, tentukan growth lever prioritas, dan rancang 3 eksperimen growth dengan hypothesis dan success metric yang jelas.</p>
+
+  <div class="section-title">Evaluasi Mentor</div>
+  <p>Mentor menilai ketajaman analisis growth stage bisnis, kreativitas eksperimen yang diusulkan, pemahaman konsep AARRR, dan kelayakan strategi untuk dieksekusi dalam 90 hari.</p>
+
+  <div class="pg-footer">Halaman 33</div>
+</section>
+
+<section class="page">
+  <div class="pg-header">Silabus — Pertemuan 18 | Level ADVANCE</div>
+  <div class="pertemuan-header">
+    <div class="pertemuan-num">18</div>
+    <div>
+      <span class="pertemuan-level">ADVANCE</span>
+      <div class="pertemuan-name">Advanced Branding & Market Positioning</div>
+    </div>
+    <div class="pertemuan-dur">120 Menit</div>
+  </div>
+
+  <div class="section-title">Tujuan Pembelajaran</div>
+  <p>Peserta mampu merancang brand strategy yang komprehensif, memposisikan brand secara kompetitif di pasar, dan mengelola reputasi brand di era digital.</p>
+
+  <div class="two-col">
+    <div>
+      <div class="sub-title">Materi Utama</div>
+      <ul><li>Brand Strategy vs Brand Identity: perbedaan dan keterkaitan</li><li>Positioning Strategy: cara menduduki tempat unik di benak konsumen</li><li>Competitive Advantage: menciptakan moat yang sulit ditiru kompetitor</li><li>Market Differentiation: blue ocean vs red ocean strategy</li><li>Brand Equity di era digital: mengukur dan membangun nilai merek</li><li>Crisis Management & Online Reputation Management</li></ul>
+    </div>
+    <div>
+      <div class="sub-title">Aktivitas Praktik</div>
+      <ul><li>Brand Audit komprehensif: positioning, equity, persepsi publik saat ini</li><li>Workshop positioning: membuat Positioning Statement yang kuat</li><li>Analisis 3 brand yang sukses melakukan repositioning digital</li></ul>
+      <div class="sub-title">Tools</div>
+      <span class="tool-badge">Canva</span><span class="tool-badge">ChatGPT</span><span class="tool-badge">Google Alerts</span><span class="tool-badge">Mention.com</span>
+      <div class="sub-title" style="margin-top:3mm;">Output Peserta</div>
+      <span class="output-badge">Brand Strategy Document</span><span class="output-badge">Positioning Statement</span><span class="output-badge">Competitive Map</span>
+    </div>
+  </div>
+
+  <div class="section-title">Studi Kasus</div>
+  <div class="info-box"><p>Analisis repositioning Blibli dari marketplace generik menjadi platform lifestyle premium: perubahan brand identity, target audiens, komunikasi, dan dampaknya terhadap persepsi konsumen dan kompetisi dengan Tokopedia/Shopee.</p></div>
+
+  <div class="section-title">Tugas Peserta</div>
+  <p>Buat Brand Strategy Document (5–8 halaman) untuk brand pilihan: brand promise, positioning statement, competitive differentiation, brand personality, dan strategi komunikasi untuk 6 bulan ke depan.</p>
+
+  <div class="section-title">Evaluasi Mentor</div>
+  <p>Mentor menilai kedalaman analisis brand, kejelasan positioning, kreativitas diferensiasi, dan kemampuan mengartikulasikan strategi brand secara kohesif.</p>
+
+  <div class="pg-footer">Halaman 34</div>
+</section>
+
+<section class="page">
+  <div class="pg-header">Silabus — Pertemuan 19 | Level ADVANCE</div>
+  <div class="pertemuan-header">
+    <div class="pertemuan-num">19</div>
+    <div>
+      <span class="pertemuan-level">ADVANCE</span>
+      <div class="pertemuan-name">Advanced SEO & SEM Strategy</div>
+    </div>
+    <div class="pertemuan-dur">120 Menit</div>
+  </div>
+
+  <div class="section-title">Tujuan Pembelajaran</div>
+  <p>Peserta mampu merancang dan mengeksekusi strategi SEO teknikal dan SEM yang terintegrasi untuk mendominasi halaman pencarian secara organik maupun berbayar.</p>
+
+  <div class="two-col">
+    <div>
+      <div class="sub-title">Materi Utama</div>
+      <ul><li>Technical SEO: Core Web Vitals, structured data, crawlability, sitemap</li><li>Advanced Keyword Strategy: cluster content dan topic authority</li><li>E-E-A-T: Experience, Expertise, Authoritativeness, Trustworthiness</li><li>Link Building Strategy: guest posting, digital PR, broken link building</li><li>Google Search Ads lanjutan: Smart Bidding, PMax, audience layering</li><li>Integrasi SEO & SEM untuk maximum search visibility</li></ul>
+    </div>
+    <div>
+      <div class="sub-title">Aktivitas Praktik</div>
+      <ul><li>Technical SEO audit menggunakan Screaming Frog atau Google Search Console</li><li>Membuat topic cluster dan content brief untuk 5 artikel SEO</li><li>Setup 1 Performance Max campaign dengan product feed</li></ul>
+      <div class="sub-title">Tools</div>
+      <span class="tool-badge">Google Search Console</span><span class="tool-badge">Screaming Frog</span><span class="tool-badge">Google Ads</span><span class="tool-badge">Ahrefs free</span>
+      <div class="sub-title" style="margin-top:3mm;">Output Peserta</div>
+      <span class="output-badge">Technical SEO Audit Report</span><span class="output-badge">Topic Cluster Map</span><span class="output-badge">5 SEO Content Briefs</span>
+    </div>
+  </div>
+
+  <div class="section-title">Studi Kasus</div>
+  <div class="info-box"><p>Analisis bagaimana OLX Indonesia mempertahankan posisi teratas untuk ribuan keyword kompetitif melalui kombinasi technical SEO yang sempurna, content strategy berbasis user-generated listing, dan integrasi dengan Google Ads.</p></div>
+
+  <div class="section-title">Tugas Peserta</div>
+  <p>Buat SEO & SEM Strategy Document: technical audit + rekomendasi perbaikan, keyword cluster untuk 3 topik utama, content brief untuk 3 artikel, dan rencana SEM yang bersinergi dengan konten organik.</p>
+
+  <div class="section-title">Evaluasi Mentor</div>
+  <p>Mentor menilai kedalaman teknis audit, ketajaman strategi keyword clustering, kualitas content brief yang dibuat, dan pemahaman sinergi antara SEO organik dan SEM berbayar.</p>
+
+  <div class="pg-footer">Halaman 35</div>
+</section>
+
+<section class="page">
+  <div class="pg-header">Silabus — Pertemuan 20 | Level ADVANCE</div>
+  <div class="pertemuan-header">
+    <div class="pertemuan-num">20</div>
+    <div>
+      <span class="pertemuan-level">ADVANCE</span>
+      <div class="pertemuan-name">Advanced Ads Optimization & Scaling</div>
+    </div>
+    <div class="pertemuan-dur">120 Menit</div>
+  </div>
+
+  <div class="section-title">Tujuan Pembelajaran</div>
+  <p>Peserta mampu mengoptimalkan kampanye iklan digital berbayar secara lanjutan, melakukan A/B testing yang metodologis, dan menskalakan kampanye yang profitable secara sistematis.</p>
+
+  <div class="two-col">
+    <div>
+      <div class="sub-title">Materi Utama</div>
+      <ul><li>Campaign Optimization: kapan dan bagaimana mengoptimalkan kampanye</li><li>A/B Testing metodologis: hypothesis, sample size, durasi, analisis</li><li>Creative Testing: systematic approach untuk menemukan winning creative</li><li>Scaling Strategy: horizontal vs vertical scaling dengan aman</li><li>Pixel Tracking lanjutan: conversion API, server-side tracking</li><li>Retargeting Funnel: dynamic ads, sequential messaging</li><li>Attribution Model: first click, last click, linear, data-driven</li></ul>
+    </div>
+    <div>
+      <div class="sub-title">Aktivitas Praktik</div>
+      <ul><li>Setup A/B testing framework untuk 1 kampanye aktif atau simulasi</li><li>Analisis data kampanye dan buat optimization recommendation</li><li>Buat scaling plan untuk kampanye dengan ROAS > 3x</li></ul>
+      <div class="sub-title">Tools</div>
+      <span class="tool-badge">Google Ads</span><span class="tool-badge">Meta Ads Manager</span><span class="tool-badge">Canva</span><span class="tool-badge">Google Sheets</span>
+      <div class="sub-title" style="margin-top:3mm;">Output Peserta</div>
+      <span class="output-badge">A/B Testing Framework</span><span class="output-badge">Campaign Optimization Report</span><span class="output-badge">Scaling Strategy Plan</span>
+    </div>
+  </div>
+
+  <div class="section-title">Studi Kasus</div>
+  <div class="info-box"><p>Analisis kampanye Harbolnas Tokopedia: bagaimana tim ads mereka menggunakan A/B testing sistematis pada creative, audience, dan bidding untuk menemukan formula terbaik 2 minggu sebelum event, sehingga hari H menghasilkan ROAS 8x.</p></div>
+
+  <div class="section-title">Tugas Peserta</div>
+  <p>Buat comprehensive ads optimization plan untuk bisnis pilihan: audit kampanye yang ada (atau simulasi), identifikasi area perbaikan, rancang A/B test untuk 3 elemen, dan buat scaling strategy jika ROAS melampaui target.</p>
+
+  <div class="section-title">Evaluasi Mentor</div>
+  <p>Mentor menilai kemampuan membaca data dan menemukan insight tersembunyi, metodologi A/B testing yang diusulkan, logika scaling strategy, dan pemahaman tentang attribution modeling.</p>
+
+  <div class="pg-footer">Halaman 36</div>
+</section>
+
+<section class="page">
+  <div class="pg-header">Silabus — Pertemuan 21 | Level ADVANCE</div>
+  <div class="pertemuan-header">
+    <div class="pertemuan-num">21</div>
+    <div>
+      <span class="pertemuan-level">ADVANCE</span>
+      <div class="pertemuan-name">Marketing Analytics & Data Intelligence</div>
+    </div>
+    <div class="pertemuan-dur">120 Menit</div>
+  </div>
+
+  <div class="section-title">Tujuan Pembelajaran</div>
+  <p>Peserta mampu menggunakan Google Analytics 4 secara profesional, membangun dashboard reporting yang informatif, dan menggunakan data untuk pengambilan keputusan strategis.</p>
+
+  <div class="two-col">
+    <div>
+      <div class="sub-title">Materi Utama</div>
+      <ul><li>Google Analytics 4: event-based tracking, exploration reports, funnel analysis</li><li>Conversion Tracking lanjutan: GA4 + Google Ads + Meta Pixel integration</li><li>Dashboard Analytics: Looker Studio untuk reporting klien</li><li>Attribution Modeling: memahami kontribusi setiap channel</li><li>Cohort Analysis: memahami perilaku kelompok pengguna dari waktu ke waktu</li><li>Data-Driven Decision Making: cara mengubah data menjadi aksi strategis</li></ul>
+    </div>
+    <div>
+      <div class="sub-title">Aktivitas Praktik</div>
+      <ul><li>Setup GA4 lengkap dengan custom events dan conversion tracking</li><li>Membuat dashboard Looker Studio dengan 8 KPI utama</li><li>Analisis cohort report dan identifikasi pola retention</li></ul>
+      <div class="sub-title">Tools</div>
+      <span class="tool-badge">Google Analytics 4</span><span class="tool-badge">Google Looker Studio</span><span class="tool-badge">Google Tag Manager</span><span class="tool-badge">BigQuery</span>
+      <div class="sub-title" style="margin-top:3mm;">Output Peserta</div>
+      <span class="output-badge">GA4 Complete Setup</span><span class="output-badge">Looker Studio Dashboard</span><span class="output-badge">Marketing Analytics Report</span>
+    </div>
+  </div>
+
+  <div class="section-title">Studi Kasus</div>
+  <div class="info-box"><p>Analisis bagaimana tim digital marketing Blibli menggunakan data analytics untuk menemukan bahwa pengguna yang melakukan pembelian pertama melalui search ads memiliki LTV 2.5x lebih tinggi dari paid social — dan bagaimana insight ini merevolusi alokasi budget mereka.</p></div>
+
+  <div class="section-title">Tugas Peserta</div>
+  <p>Setup GA4 dan buat marketing analytics report untuk bisnis pilihan: laporan akuisisi traffic, conversion funnel analysis, top performing content, dan 5 actionable recommendation berdasarkan data.</p>
+
+  <div class="section-title">Evaluasi Mentor</div>
+  <p>Mentor menilai kelengkapan setup GA4, kualitas visualisasi dashboard, ketajaman insight yang ditarik dari data, dan kualitas rekomendasi strategis berbasis data.</p>
+
+  <div class="pg-footer">Halaman 37</div>
+</section>
+
+<section class="page">
+  <div class="pg-header">Silabus — Pertemuan 22 | Level ADVANCE</div>
+  <div class="pertemuan-header">
+    <div class="pertemuan-num">22</div>
+    <div>
+      <span class="pertemuan-level">ADVANCE</span>
+      <div class="pertemuan-name">Marketing Automation & AI System</div>
+    </div>
+    <div class="pertemuan-dur">120 Menit</div>
+  </div>
+
+  <div class="section-title">Tujuan Pembelajaran</div>
+  <p>Peserta mampu merancang dan mengimplementasikan sistem marketing automation yang komprehensif dan memanfaatkan AI secara sistematis untuk membangun productivity system marketing.</p>
+
+  <div class="two-col">
+    <div>
+      <div class="sub-title">Materi Utama</div>
+      <ul><li>Marketing Automation Architecture: trigger, condition, action</li><li>Email Automation lanjutan: behavioral triggers, lead scoring, pipeline</li><li>CRM Integration: menghubungkan semua touchpoints dalam satu sistem</li><li>AI Workflow System: membangun pipeline konten dengan AI secara sistematis</li><li>Chatbot lanjutan: ManyChat untuk lead generation dan nurturing</li><li>WhatsApp Marketing Automation yang legal dan efektif</li></ul>
+    </div>
+    <div>
+      <div class="sub-title">Aktivitas Praktik</div>
+      <ul><li>Design automation workflow untuk lead nurturing (flowchart lengkap)</li><li>Setup email automation sequence 5 email dengan behavioral trigger</li><li>Buat AI content workflow yang dapat menghasilkan 30 konten per bulan</li></ul>
+      <div class="sub-title">Tools</div>
+      <span class="tool-badge">HubSpot free</span><span class="tool-badge">Mailchimp</span><span class="tool-badge">ManyChat</span><span class="tool-badge">ChatGPT</span><span class="tool-badge">Zapier</span>
+      <div class="sub-title" style="margin-top:3mm;">Output Peserta</div>
+      <span class="output-badge">Automation Workflow Diagram</span><span class="output-badge">5-Email Automation Sequence</span><span class="output-badge">AI Content Production System</span>
+    </div>
+  </div>
+
+  <div class="section-title">Studi Kasus</div>
+  <div class="info-box"><p>Analisis sistem automation Ruangguru yang memungkinkan tim kecil 8 orang mengelola komunikasi marketing untuk 15 juta pengguna: bagaimana behavioral triggers, personalisasi dinamis, dan AI-assisted content creation bekerja bersama.</p></div>
+
+  <div class="section-title">Tugas Peserta</div>
+  <p>Rancang dan dokumentasikan Marketing Automation System untuk bisnis pilihan: 3 automation workflow (welcome, nurturing, win-back), AI content workflow yang realistis, dan CRM setup sederhana menggunakan tools gratis.</p>
+
+  <div class="section-title">Evaluasi Mentor</div>
+  <p>Mentor menilai kelengkapan dan logika automation workflow, kualitas konten dalam sequence, kreativitas AI workflow, dan potensi dampak sistem pada efisiensi dan konversi bisnis.</p>
+
+  <div class="pg-footer">Halaman 38</div>
+</section>
+
+<section class="page">
+  <div class="pg-header">Silabus — Pertemuan 23 | Level ADVANCE</div>
+  <div class="pertemuan-header">
+    <div class="pertemuan-num">23</div>
+    <div>
+      <span class="pertemuan-level">ADVANCE</span>
+      <div class="pertemuan-name">Digital Career, Entrepreneurship & Partnership</div>
+    </div>
+    <div class="pertemuan-dur">120 Menit</div>
+  </div>
+
+  <div class="section-title">Tujuan Pembelajaran</div>
+  <p>Peserta mampu membangun karier atau bisnis digital marketing secara profesional, merancang sistem freelance yang sustainable, dan membangun kemitraan strategis.</p>
+
+  <div class="two-col">
+    <div>
+      <div class="sub-title">Materi Utama</div>
+      <ul><li>Freelancer System: cara membangun karier freelance digital marketing</li><li>Creator Business Model: monetisasi konten dan audiens secara berkelanjutan</li><li>Pricing Jasa Digital Marketing: cara menentukan harga yang kompetitif</li><li>Proposal Klien Profesional: struktur dan elemen yang winning</li><li>Partnership & Co-marketing: kolaborasi yang menguntungkan kedua pihak</li><li>Digital Monetization: affiliate, sponsorship, course, consulting</li></ul>
+    </div>
+    <div>
+      <div class="sub-title">Aktivitas Praktik</div>
+      <ul><li>Menyusun rate card dan paket jasa digital marketing</li><li>Membuat proposal klien profesional untuk 1 bisnis nyata</li><li>Workshop: simulasi negosiasi dengan klien</li></ul>
+      <div class="sub-title">Tools</div>
+      <span class="tool-badge">Canva</span><span class="tool-badge">Notion</span><span class="tool-badge">ChatGPT</span><span class="tool-badge">Google Docs</span>
+      <div class="sub-title" style="margin-top:3mm;">Output Peserta</div>
+      <span class="output-badge">Freelancer Rate Card</span><span class="output-badge">Client Proposal Template</span><span class="output-badge">Personal Brand Plan</span>
+    </div>
+  </div>
+
+  <div class="section-title">Studi Kasus</div>
+  <div class="info-box"><p>Analisis perjalanan seorang freelancer digital marketing yang dalam 12 bulan berhasil membangun income Rp 30 juta per bulan: bagaimana ia membangun portofolio, mendapatkan klien pertama, menskalakan layanan, dan akhirnya membangun agensi kecil.</p></div>
+
+  <div class="section-title">Tugas Peserta</div>
+  <p>Buat Freelancer Starter Kit: rate card jasa (minimal 3 paket), proposal klien template (2 halaman), dan personal brand plan yang mencakup platform yang akan digunakan, jenis konten yang akan dibuat, dan target dalam 6 bulan.</p>
+
+  <div class="section-title">Evaluasi Mentor</div>
+  <p>Mentor menilai realisme pricing, kelengkapan dan persuasivitas proposal, kejelasan personal brand plan, dan kemampuan peserta mensimulasikan presentasi kepada klien.</p>
+
+  <div class="pg-footer">Halaman 39</div>
+</section>
+
+<section class="page">
+  <div class="pg-header">Silabus — Pertemuan 24 | Level ADVANCE</div>
+  <div class="pertemuan-header">
+    <div class="pertemuan-num">24</div>
+    <div>
+      <span class="pertemuan-level">ADVANCE</span>
+      <div class="pertemuan-name">Integrated Digital Marketing Final Project</div>
+    </div>
+    <div class="pertemuan-dur">120 Menit</div>
+  </div>
+
+  <div class="section-title">Tujuan Pembelajaran</div>
+  <p>Peserta mampu mengintegrasikan seluruh kompetensi yang dipelajari dalam sebuah kampanye digital terpadu tingkat profesional dan mempresentasikannya di hadapan panel evaluasi.</p>
+
+  <div class="two-col">
+    <div>
+      <div class="sub-title">Materi Utama</div>
+      <ul><li>Integrated Marketing Communication (IMC) di era digital</li><li>Full Campaign Strategy: dari situasi analisis hingga proyeksi ROI</li><li>Budget Simulation: alokasi budget realistis per channel</li><li>Execution Plan: timeline, PIC, milestone, dan contingency</li><li>Professional Presentation: storytelling data dan persuasion</li><li>Portfolio Final: cara mengemas seluruh output menjadi portofolio profesional</li></ul>
+    </div>
+    <div>
+      <div class="sub-title">Aktivitas Praktik</div>
+      <ul><li>Presentasi Final Project kepada panel evaluasi (20 menit + Q&A 10 menit)</li><li>Peer Review: saling memberikan feedback konstruktif antar peserta</li><li>Portfolio compilation: mengemas semua output selama 24 pertemuan</li></ul>
+      <div class="sub-title">Tools</div>
+      <span class="tool-badge">Canva</span><span class="tool-badge">Google Slides</span><span class="tool-badge">Notion</span><span class="tool-badge">ChatGPT</span>
+      <div class="sub-title" style="margin-top:3mm;">Output Peserta</div>
+      <span class="output-badge">Integrated Campaign Plan (20+ Slide)</span><span class="output-badge">Professional Digital Portfolio</span><span class="output-badge">Final Presentation</span>
+    </div>
+  </div>
+
+  <div class="section-title">Studi Kasus</div>
+  <div class="info-box"><p>Case study transformasi digital UMKM batik yang berhasil meningkatkan revenue dari Rp 50 juta menjadi Rp 500 juta per bulan dalam 18 bulan melalui implementasi strategi digital marketing terpadu: branding, konten, SEO, Meta Ads, dan affiliate marketing.</p></div>
+
+  <div class="section-title">Tugas Peserta</div>
+  <p>Final Project: susun Integrated Digital Marketing Campaign Plan untuk bisnis nyata atau klien: executive summary, market analysis, customer persona, content strategy, SEO plan, ads plan (Google + Meta), automation, analytics framework, budget allocation, dan proyeksi ROI 3 bulan.</p>
+
+  <div class="section-title">Evaluasi Mentor</div>
+  <p>Panel evaluasi (2 mentor) menilai: kedalaman analisis situasi, kreativitas big idea, logika strategi multi-channel, realisme budget dan proyeksi, kualitas presentasi, dan kemampuan menjawab pertanyaan kritis dari panel.</p>
+
+  <div class="pg-footer">Halaman 40</div>
+</section>
+
+<!-- RPP INTRO -->
+<section class="page">
+  <div class="pg-header">F. RPP — Rencana Pelaksanaan Pembelajaran</div>
+  <div class="chapter-header">
+    <div class="chapter-label">Bagian F</div>
+    <div class="chapter-title">Rencana Pelaksanaan <span class="accent">Pembelajaran</span></div>
+  </div>
+
+  <div class="gold-box">
+    <span class="box-label">Tentang RPP</span>
+    Rencana Pelaksanaan Pembelajaran (RPP) adalah dokumen panduan teknis bagi mentor/trainer dalam menjalankan setiap sesi pembelajaran. RPP memastikan konsistensi kualitas pengajaran di seluruh kelas dan angkatan.
+  </div>
+
+  <div class="section-title">Struktur RPP Setiap Pertemuan</div>
+  <div class="three-col">
+    <div class="col-box"><div class="col-box-title">Identitas</div><p style="font-size:8.5pt;">Nama program, level, nomor pertemuan, topik, durasi, kode pertemuan.</p></div>
+    <div class="col-box"><div class="col-box-title">Kompetensi</div><p style="font-size:8.5pt;">Kompetensi Inti program dan Kompetensi Dasar pertemuan.</p></div>
+    <div class="col-box"><div class="col-box-title">Indikator</div><p style="font-size:8.5pt;">Indikator pencapaian: Pengetahuan, Sikap, Keterampilan.</p></div>
+    <div class="col-box"><div class="col-box-title">Tujuan</div><p style="font-size:8.5pt;">Tujuan pembelajaran yang spesifik dan terukur (SMART).</p></div>
+    <div class="col-box"><div class="col-box-title">Materi</div><p style="font-size:8.5pt;">Poin-poin materi yang akan disampaikan secara sistematis.</p></div>
+    <div class="col-box"><div class="col-box-title">Metode</div><p style="font-size:8.5pt;">Mini lecture, demonstrasi, praktik, studi kasus, peer review.</p></div>
+    <div class="col-box"><div class="col-box-title">Langkah</div><p style="font-size:8.5pt;">Pembukaan (15') → Kegiatan Inti (90') → Penutup (15').</p></div>
+    <div class="col-box"><div class="col-box-title">Evaluasi</div><p style="font-size:8.5pt;">Kriteria penilaian dan instrumen evaluasi per pertemuan.</p></div>
+    <div class="col-box"><div class="col-box-title">Tugas</div><p style="font-size:8.5pt;">Penugasan untuk diselesaikan sebelum pertemuan berikutnya.</p></div>
+  </div>
+
+  <div class="section-title">Alokasi Waktu Standar (120 Menit)</div>
+  <table>
+    <thead><tr><th>Tahap</th><th>Kegiatan</th><th>Durasi</th><th>Metode</th></tr></thead>
+    <tbody>
+      <tr><td class="bold">Pembukaan</td><td>Sapa peserta, ice breaking, review materi sebelumnya, preview topik hari ini</td><td>15 menit</td><td>Diskusi interaktif</td></tr>
+      <tr><td class="bold">Materi I</td><td>Penyampaian konsep utama dengan visual, contoh, dan demonstrasi</td><td>25 menit</td><td>Mini lecture + demo</td></tr>
+      <tr><td class="bold">Praktik I</td><td>Latihan langsung menggunakan tools — peserta mengerjakan di laptop/HP</td><td>25 menit</td><td>Hands-on practice</td></tr>
+      <tr><td class="bold">Materi II</td><td>Pendalaman konsep, studi kasus, diskusi, tanya jawab</td><td>15 menit</td><td>Case study + Q&A</td></tr>
+      <tr><td class="bold">Praktik II</td><td>Aktivitas praktik lanjutan — output yang akan masuk portofolio</td><td>25 menit</td><td>Workshop + peer review</td></tr>
+      <tr><td class="bold">Penutup</td><td>Refleksi, feedback mentor, pengumuman tugas, preview pertemuan berikutnya</td><td>15 menit</td><td>Wrap-up</td></tr>
+    </tbody>
+  </table>
+
+  <div class="section-title">Kompetensi Inti Program</div>
+  <p>Peserta mampu memahami, menganalisis, dan mengaplikasikan strategi Digital Marketing secara komprehensif dan profesional sesuai standar industri, mulai dari pembuatan konten hingga eksekusi kampanye berbayar dan analisis data.</p>
+
+  <div class="pg-footer">Halaman 45</div>
+</section>
+
+<!-- RPP P1 -->
+<section class="page">
+  <div class="pg-header">F. RPP — Pertemuan 1 | Level Basic</div>
+  <div class="pertemuan-header">
+    <div class="pertemuan-num">01</div>
+    <div><span class="pertemuan-level">BASIC</span><div class="pertemuan-name">Digital Marketing Fundamentals & Digital Mindset</div></div>
+    <div class="pertemuan-dur">RPP · 120 Menit</div>
+  </div>
+
+  <div class="two-col">
+    <table>
+      <tbody>
+        <tr><td class="bold">Nama Program</td><td>Digital Marketing — Edu Kreasi Akademi</td></tr>
+        <tr><td class="bold">Level</td><td>Basic</td></tr>
+        <tr><td class="bold">Pertemuan ke-</td><td>1 dari 24</td></tr>
+        <tr><td class="bold">Kode</td><td><span class="mono">EKA-DM-B01</span></td></tr>
+        <tr><td class="bold">Durasi</td><td>120 Menit</td></tr>
+        <tr><td class="bold">Metode</td><td>Mini Lecture, Hands-on, Diskusi Kelompok</td></tr>
+      </tbody>
+    </table>
+    <div>
+      <div class="sub-title">Referensi</div>
+      <ul>
+        <li>Philip Kotler, <em>Marketing 5.0 & 6.0</em></li>
+        <li>Google Think — Zero Moment of Truth</li>
+        <li>Google Digital Marketing Curriculum</li>
+        <li>Data We Are Social Indonesia 2025</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="section-title">Kompetensi Dasar</div>
+  <p>Peserta memahami konsep dasar Digital Marketing, mengenal ekosistem digital secara menyeluruh, dan memiliki digital mindset yang tepat sebagai fondasi seluruh proses pembelajaran.</p>
+
+  <div class="section-title">Indikator Pencapaian</div>
+  <div class="three-col">
+    <div class="col-box" style="border-top:3px solid var(--navy);">
+      <div class="col-box-title">Pengetahuan</div>
+      <ul style="font-size:8.5pt;"><li>Menjelaskan pengertian Digital Marketing</li><li>Mengidentifikasi channel digital yang ada</li><li>Menjelaskan consumer behavior digital</li></ul>
+    </div>
+    <div class="col-box" style="border-top:3px solid var(--teal);">
+      <div class="col-box-title">Sikap</div>
+      <ul style="font-size:8.5pt;"><li>Antusias dan partisipatif</li><li>Terbuka terhadap perspektif baru</li><li>Menghargai etika digital</li></ul>
+    </div>
+    <div class="col-box" style="border-top:3px solid var(--accent);">
+      <div class="col-box-title">Keterampilan</div>
+      <ul style="font-size:8.5pt;"><li>Menggunakan Google Trends</li><li>Membuat Digital Mindset Map</li><li>Memetakan consumer journey</li></ul>
+    </div>
+  </div>
+
+  <div class="section-title">Langkah Pembelajaran</div>
+  <div class="phase-block">
+    <div class="phase-num">1</div>
+    <div class="phase-content">
+      <div class="phase-title">Pembukaan (15 Menit)</div>
+      <p style="font-size:9pt;">Trainer membuka kelas dengan energy tinggi, memperkenalkan diri dan program. Ice breaking: "Sebutkan 1 brand digital yang kamu kagumi dan mengapa." Review harapan peserta menggunakan sticky note digital (Miro/Jamboard). Menyampaikan alur program 24 pertemuan secara visual.</p>
+    </div>
+  </div>
+  <div class="phase-block">
+    <div class="phase-num">2</div>
+    <div class="phase-content">
+      <div class="phase-title">Kegiatan Inti (90 Menit)</div>
+      <p style="font-size:9pt;"><strong>Materi I (25'):</strong> Penyampaian ekosistem Digital Marketing menggunakan visual interaktif — evolusi marketing 1.0 hingga 6.0, channel Owned/Earned/Paid Media, dan data perilaku konsumen digital Indonesia 2025.</p>
+      <p style="font-size:9pt;margin-top:2mm;"><strong>Praktik I (25'):</strong> Peserta menggunakan Google Trends untuk menganalisis tren kata kunci di niche pilihan masing-masing. Temuan dipresentasikan singkat (2 menit per peserta atau sampling).</p>
+      <p style="font-size:9pt;margin-top:2mm;"><strong>Materi II (15'):</strong> Consumer Behavior digital — ZMOT, micro-moments, dan marketing funnel. Studi kasus Warung Pintar: transformasi digital dari nol.</p>
+      <p style="font-size:9pt;margin-top:2mm;"><strong>Praktik II (25'):</strong> Workshop Digital Mindset Map — peserta memetakan ekosistem digital bisnis pilihan mereka: channel yang sudah ada, yang belum ada, peluang yang teridentifikasi.</p>
+    </div>
+  </div>
+  <div class="phase-block">
+    <div class="phase-num">3</div>
+    <div class="phase-content">
+      <div class="phase-title">Penutup (15 Menit)</div>
+      <p style="font-size:9pt;">Refleksi: setiap peserta menyebutkan 1 insight terpenting hari ini. Trainer memberikan feedback umum dan mengapresiasi partisipasi. Menyampaikan tugas mandiri dan preview Pertemuan 2: Market Research & Customer Persona.</p>
+    </div>
+  </div>
+
+  <div class="section-title">Evaluasi</div>
+  <p>Mentor menilai keaktifan diskusi, kualitas Digital Mindset Map yang dibuat, dan kemampuan peserta menggunakan Google Trends. Nilai dimasukkan ke form evaluasi harian.</p>
+
+  <div class="pg-footer">Halaman 46</div>
+</section>
+
+<!-- RPP COMPACT ALL LEVELS -->
+<section class="page">
+  <div class="pg-header">F. RPP — Ringkasan Pertemuan 2–24</div>
+  <div class="chapter-header">
+    <div class="chapter-label">Bagian F — RPP Ringkasan</div>
+    <div class="chapter-title">Kompetensi Dasar <span class="accent">Setiap Pertemuan</span></div>
+  </div>
+
+  <div class="section-title">Level Basic — Kompetensi Dasar Pertemuan 2–8</div>
+  <table>
+    <thead><tr><th style="width:8%">Ptm</th><th style="width:30%">Kompetensi Dasar</th><th style="width:30%">Indikator Keterampilan</th><th style="width:32%">Evaluasi</th></tr></thead>
+    <tbody>
+      <tr><td class="bold">02</td><td>Melakukan riset pasar dan menyusun customer persona berbasis data</td><td>Membuat 2 persona dengan data riil, bukan asumsi</td><td>Kelengkapan data persona, logika segmentasi</td></tr>
+      <tr><td class="bold">03</td><td>Mendefinisikan identitas brand dan value proposition yang kuat</td><td>Membuat brand identity document + value proposition canvas</td><td>Orisinalitas, konsistensi elemen, diferensiasi</td></tr>
+      <tr><td class="bold">04</td><td>Merancang content pillar dan content calendar yang terstruktur</td><td>Membuat calendar 30 hari dengan variasi konten yang tepat</td><td>Variasi konten, konsistensi brand, kelayakan jadwal</td></tr>
+      <tr><td class="bold">05</td><td>Menulis copy persuasif menggunakan framework AIDA, PAS, dan Storytelling</td><td>Menghasilkan 5 caption siap posting dengan framework berbeda</td><td>Kekuatan hook, kejelasan manfaat, efektivitas CTA</td></tr>
+      <tr><td class="bold">06</td><td>Mengelola media sosial strategis dan memproduksi konten video pendek</td><td>Mempublish 1 Reels/TikTok dengan hook-value-CTA terstruktur</td><td>Kualitas hook 3 detik, konsistensi profil, native analytics</td></tr>
+      <tr><td class="bold">07</td><td>Memproduksi konten kreatif berkualitas dengan bantuan AI secara etis</td><td>Menghasilkan 3 konten visual + 1 video + AI prompt library</td><td>Kualitas visual, konsistensi brand, pemahaman etika AI</td></tr>
+      <tr><td class="bold">08</td><td>Mengintegrasikan semua kompetensi Basic dalam mini campaign</td><td>Mempresentasikan proposal campaign + 3–5 konten siap publish</td><td>Kelengkapan proposal, kualitas konten, kemampuan presentasi</td></tr>
+    </tbody>
+  </table>
+
+  <div class="section-title" style="margin-top:4mm;">Level Intermediate — Kompetensi Dasar Pertemuan 9–16</div>
+  <table>
+    <thead><tr><th style="width:8%">Ptm</th><th style="width:30%">Kompetensi Dasar</th><th style="width:30%">Indikator Keterampilan</th><th style="width:32%">Evaluasi</th></tr></thead>
+    <tbody>
+      <tr><td class="bold">09</td><td>Merancang marketing funnel dan customer journey yang efektif</td><td>Membuat funnel map + journey doc yang siap dieksekusi</td><td>Pemahaman tahap funnel, ketepatan konten, logika journey</td></tr>
+      <tr><td class="bold">10</td><td>Merancang strategi konten berbasis psikologi dan growth framework</td><td>Membuat 3 growth content dengan STEPPS framework</td><td>Pemahaman content psychology, potensi viral, distribution plan</td></tr>
+      <tr><td class="bold">11</td><td>Melakukan riset keyword dan mengoptimalkan konten untuk SEO</td><td>Riset 30 keyword + SEO audit + keyword content map</td><td>Kualitas riset keyword, pemahaman search intent, audit on-page</td></tr>
+      <tr><td class="bold">12</td><td>Membuat landing page yang mengoptimalkan konversi</td><td>Menghasilkan landing page live dengan CRO principles</td><td>Struktur landing page, copywriting, kualitas CTA, tampilan visual</td></tr>
+      <tr><td class="bold">13</td><td>Membuat dan mengelola campaign Meta Ads dari nol</td><td>Setup 1 campaign Meta Ads + 3 creative assets</td><td>Ketepatan objective, kedalaman targeting, kualitas creative</td></tr>
+      <tr><td class="bold">14</td><td>Membuat campaign Google Search Ads yang terstruktur</td><td>Setup 1 Google Ads campaign + keyword list + ad copy</td><td>Struktur campaign, match types, kualitas RSA, negative keywords</td></tr>
+      <tr><td class="bold">15</td><td>Membangun sistem email marketing dan program affiliate</td><td>Welcome sequence 3 email + akun affiliate aktif</td><td>Kualitas subject line, personalisasi, relevansi program affiliate</td></tr>
+      <tr><td class="bold">16</td><td>Menganalisis data campaign dan mempresentasikan strategi</td><td>Campaign analytics report + digital campaign presentation</td><td>Kualitas data analysis, ketajaman insight, kemampuan presentasi</td></tr>
+    </tbody>
+  </table>
+
+  <div class="section-title" style="margin-top:4mm;">Level Advance — Kompetensi Dasar Pertemuan 17–24</div>
+  <table>
+    <thead><tr><th style="width:8%">Ptm</th><th style="width:30%">Kompetensi Dasar</th><th style="width:30%">Indikator Keterampilan</th><th style="width:32%">Evaluasi</th></tr></thead>
+    <tbody>
+      <tr><td class="bold">17</td><td>Merancang growth strategy berbasis AARRR framework</td><td>AARRR audit + growth strategy + 3 growth experiments</td><td>Ketajaman analisis, kreativitas eksperimen, kelayakan strategi</td></tr>
+      <tr><td class="bold">18</td><td>Membangun advanced brand strategy dan market positioning</td><td>Brand strategy document + positioning statement</td><td>Kedalaman analisis, kejelasan positioning, diferensiasi</td></tr>
+      <tr><td class="bold">19</td><td>Merancang strategi SEO teknikal dan SEM terintegrasi</td><td>Technical SEO audit + topic clusters + 5 content briefs</td><td>Kedalaman teknis, strategi keyword, sinergi SEO-SEM</td></tr>
+      <tr><td class="bold">20</td><td>Mengoptimalkan dan menskalakan kampanye iklan secara sistematis</td><td>A/B test framework + optimization report + scaling plan</td><td>Metodologi A/B test, kemampuan membaca data, logika scaling</td></tr>
+      <tr><td class="bold">21</td><td>Menggunakan marketing analytics untuk keputusan strategis</td><td>GA4 setup + Looker Studio dashboard + analytics report</td><td>Kelengkapan GA4, kualitas dashboard, ketajaman rekomendasi</td></tr>
+      <tr><td class="bold">22</td><td>Membangun sistem marketing automation dan AI workflow</td><td>Automation workflow + 5-email sequence + AI content system</td><td>Logika workflow, kualitas sequence, potensi dampak bisnis</td></tr>
+      <tr><td class="bold">23</td><td>Membangun karier/bisnis digital marketing secara profesional</td><td>Rate card + client proposal + personal brand plan</td><td>Realisme pricing, persuasivitas proposal, kejelasan brand plan</td></tr>
+      <tr><td class="bold">24</td><td>Mengintegrasikan seluruh kompetensi dalam final project profesional</td><td>Integrated campaign plan + professional portfolio presentation</td><td>Kedalaman strategi, kreativitas, realisme budget, kemampuan presentasi</td></tr>
+    </tbody>
+  </table>
+
+  <div class="pg-footer">Halaman 47</div>
+</section>
+
+<!-- LKPD INTRO -->
+<section class="page">
+  <div class="pg-header">G. LKPD — Lembar Kerja Peserta Didik</div>
+  <div class="chapter-header">
+    <div class="chapter-label">Bagian G</div>
+    <div class="chapter-title">LKPD — Lembar Kerja <span class="accent">Peserta Didik</span></div>
+  </div>
+
+  <div class="info-box">
+    <span class="box-label">Tentang LKPD</span>
+    Lembar Kerja Peserta Didik (LKPD) adalah panduan praktis yang digunakan selama dan setelah setiap sesi pembelajaran. LKPD membantu peserta mengstrukturkan pemahaman, mendokumentasikan proses praktik, dan merefleksikan pembelajaran untuk perbaikan berkelanjutan.
+  </div>
+
+  <!-- LKPD P1 -->
+  <div class="lkpd-header basic-hdr" style="margin-top:4mm;">
+    <div class="lbl">LKPD · Pertemuan 1 · Level Basic</div>
+    <div class="ttl">Digital Marketing Fundamentals & Digital Mindset</div>
+  </div>
+
+  <div class="two-col" style="margin-bottom:2mm;">
+    <div><div class="answer-line"></div><div style="font-size:7.5pt;color:var(--slate);">Nama Peserta</div></div>
+    <div><div class="answer-line"></div><div style="font-size:7.5pt;color:var(--slate);">Tanggal / Pertemuan</div></div>
+  </div>
+
+  <div class="lkpd-section">
+    <div class="lkpd-section-title">A. Aktivitas 1 — Pemahaman Materi</div>
+    <p style="font-size:8.5pt;margin-bottom:2mm;">1. Dalam kata-kata Anda sendiri, apa yang dimaksud dengan Digital Marketing?</p>
+    <div class="answer-box"></div>
+    <p style="font-size:8.5pt;margin-bottom:2mm;">2. Sebutkan perbedaan utama Owned, Earned, dan Paid Media dengan contoh nyata:</p>
+    <table style="font-size:8pt;">
+      <thead><tr><th>Jenis Media</th><th>Definisi</th><th>Contoh untuk Bisnis Anda</th></tr></thead>
+      <tbody>
+        <tr><td>Owned Media</td><td style="height:8mm;"></td><td></td></tr>
+        <tr><td>Earned Media</td><td style="height:8mm;"></td><td></td></tr>
+        <tr><td>Paid Media</td><td style="height:8mm;"></td><td></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="lkpd-section">
+    <div class="lkpd-section-title">B. Aktivitas 2 — Latihan Praktik (Google Trends)</div>
+    <p style="font-size:8.5pt;margin-bottom:2mm;">Niche/Bisnis yang diteliti: <span style="border-bottom:1px solid #aaa;display:inline-block;width:80mm;">&nbsp;</span></p>
+    <table style="font-size:8pt;">
+      <thead><tr><th>Keyword</th><th>Tren (Naik/Turun/Stabil)</th><th>Peak Period</th><th>Related Query</th></tr></thead>
+      <tbody>
+        <tr><td style="height:7mm;"></td><td></td><td></td><td></td></tr>
+        <tr><td style="height:7mm;"></td><td></td><td></td><td></td></tr>
+        <tr><td style="height:7mm;"></td><td></td><td></td><td></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="lkpd-section">
+    <div class="lkpd-section-title">C. Aktivitas 3 — Refleksi Diri</div>
+    <p style="font-size:8.5pt;margin-bottom:1mm;">1. Hal paling menarik yang saya pelajari hari ini:</p>
+    <div class="answer-box" style="min-height:10mm;"></div>
+    <p style="font-size:8.5pt;margin-bottom:1mm;">2. Bagaimana saya akan menerapkan materi ini untuk bisnis/karier saya:</p>
+    <div class="answer-box" style="min-height:10mm;"></div>
+  </div>
+
+  <div class="lkpd-section" style="background:rgba(201,168,76,0.08);border:1px solid var(--gold);">
+    <div class="lkpd-section-title" style="color:var(--navy);">D. Catatan Mentor</div>
+    <div class="answer-box" style="min-height:14mm;"></div>
+    <div style="display:flex;gap:10mm;margin-top:2mm;">
+      <div style="flex:1;"><div class="answer-line"></div><div style="font-size:7pt;color:var(--slate);">Tanda Tangan Mentor</div></div>
+      <div style="flex:1;"><div class="answer-line"></div><div style="font-size:7pt;color:var(--slate);">Nilai LKPD (0–100)</div></div>
+    </div>
+  </div>
+
+  <div class="pg-footer">Halaman 61</div>
+</section>
+
+<section class="page">
+  <div class="pg-header">G. LKPD — Pertemuan 2 & 3 | Level Basic</div>
+
+  <div class="lkpd-header basic-hdr">
+    <div class="lbl">LKPD · Pertemuan 2 · Level Basic</div>
+    <div class="ttl">Market Research, Competitor Analysis & Customer Persona</div>
+  </div>
+  <div class="two-col" style="margin-bottom:2mm;">
+    <div><div class="answer-line"></div><div style="font-size:7.5pt;color:var(--slate);">Nama Peserta</div></div>
+    <div><div class="answer-line"></div><div style="font-size:7.5pt;color:var(--slate);">Tanggal</div></div>
+  </div>
+  <div class="lkpd-section">
+    <div class="lkpd-section-title">Worksheet Analisis Kompetitor</div>
+    <table style="font-size:8pt;">
+      <thead><tr><th>Aspek</th><th>Kompetitor A</th><th>Kompetitor B</th><th>Kompetitor C</th></tr></thead>
+      <tbody>
+        <tr><td class="bold">Nama Brand</td><td></td><td></td><td></td></tr>
+        <tr><td class="bold">Platform Utama</td><td style="height:8mm;"></td><td></td><td></td></tr>
+        <tr><td class="bold">Followers</td><td></td><td></td><td></td></tr>
+        <tr><td class="bold">Konten Terbaik</td><td style="height:10mm;"></td><td></td><td></td></tr>
+        <tr><td class="bold">Kekuatan</td><td style="height:10mm;"></td><td></td><td></td></tr>
+        <tr><td class="bold">Kelemahan</td><td style="height:10mm;"></td><td></td><td></td></tr>
+        <tr><td class="bold">Peluang Gap</td><td style="height:10mm;"></td><td></td><td></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="lkpd-section">
+    <div class="lkpd-section-title">Worksheet Customer Persona</div>
+    <div class="two-col">
+      <div>
+        <div style="font-size:8pt;font-weight:600;color:var(--teal);margin-bottom:2mm;">PERSONA 1</div>
+        <div class="answer-line"></div><div style="font-size:7pt;color:var(--slate);margin-bottom:1mm;">Nama & Usia</div>
+        <div class="answer-line"></div><div style="font-size:7pt;color:var(--slate);margin-bottom:1mm;">Pekerjaan & Penghasilan</div>
+        <div class="answer-line"></div><div style="font-size:7pt;color:var(--slate);margin-bottom:1mm;">Platform Favorit</div>
+        <div class="answer-box" style="min-height:12mm;"></div>
+        <div style="font-size:7pt;color:var(--slate);">Pain Points & Goals</div>
+      </div>
+      <div>
+        <div style="font-size:8pt;font-weight:600;color:var(--accent);margin-bottom:2mm;">PERSONA 2</div>
+        <div class="answer-line"></div><div style="font-size:7pt;color:var(--slate);margin-bottom:1mm;">Nama & Usia</div>
+        <div class="answer-line"></div><div style="font-size:7pt;color:var(--slate);margin-bottom:1mm;">Pekerjaan & Penghasilan</div>
+        <div class="answer-line"></div><div style="font-size:7pt;color:var(--slate);margin-bottom:1mm;">Platform Favorit</div>
+        <div class="answer-box" style="min-height:12mm;"></div>
+        <div style="font-size:7pt;color:var(--slate);">Pain Points & Goals</div>
+      </div>
+    </div>
+  </div>
+
+  <hr class="rule">
+
+  <div class="lkpd-header basic-hdr" style="margin-top:3mm;">
+    <div class="lbl">LKPD · Pertemuan 3 · Level Basic</div>
+    <div class="ttl">Digital Branding & Value Proposition</div>
+  </div>
+  <div class="lkpd-section">
+    <div class="lkpd-section-title">Worksheet Brand Identity</div>
+    <div class="two-col">
+      <div>
+        <div class="answer-line"></div><div style="font-size:7pt;color:var(--slate);margin-bottom:2mm;">Nama Brand</div>
+        <div class="answer-line"></div><div style="font-size:7pt;color:var(--slate);margin-bottom:2mm;">Tagline</div>
+        <div class="answer-line"></div><div style="font-size:7pt;color:var(--slate);margin-bottom:2mm;">Warna Utama (kode hex/nama)</div>
+        <div class="answer-line"></div><div style="font-size:7pt;color:var(--slate);margin-bottom:2mm;">Font Pilihan</div>
+        <div class="answer-line"></div><div style="font-size:7pt;color:var(--slate);">Brand Voice</div>
+      </div>
+      <div>
+        <div class="answer-box" style="min-height:18mm;"></div>
+        <div style="font-size:7pt;color:var(--slate);margin-bottom:2mm;">Value Proposition (1 kalimat)</div>
+        <div class="answer-box" style="min-height:14mm;"></div>
+        <div style="font-size:7pt;color:var(--slate);">USP — Apa yang membedakan Anda dari kompetitor?</div>
+      </div>
+    </div>
+  </div>
+  <div class="lkpd-section" style="background:rgba(201,168,76,0.08);border:1px solid var(--gold);">
+    <div class="lkpd-section-title" style="color:var(--navy);">Catatan Mentor — P2 & P3</div>
+    <div class="answer-box" style="min-height:10mm;"></div>
+    <div style="display:flex;gap:10mm;"><div style="flex:1;"><div class="answer-line"></div><div style="font-size:7pt;color:var(--slate);">Nilai P2</div></div><div style="flex:1;"><div class="answer-line"></div><div style="font-size:7pt;color:var(--slate);">Nilai P3</div></div><div style="flex:1;"><div class="answer-line"></div><div style="font-size:7pt;color:var(--slate);">Paraf Mentor</div></div></div>
+  </div>
+
+  <div class="pg-footer">Halaman 62</div>
+</section>
+
+<section class="page">
+  <div class="pg-header">G. LKPD — Pertemuan 4–8 | Level Basic</div>
+
+  <div class="lkpd-header basic-hdr">
+    <div class="lbl">LKPD · Pertemuan 4</div><div class="ttl">Content Marketing Strategy</div>
+  </div>
+  <div class="lkpd-section">
+    <div class="lkpd-section-title">Content Pillar & Calendar</div>
+    <p style="font-size:8pt;margin-bottom:2mm;">Content Pillar Saya: </p>
+    <div class="three-col">
+      <div class="col-box"><div class="col-box-title">Pillar 1</div><div class="answer-box" style="min-height:12mm;"></div></div>
+      <div class="col-box"><div class="col-box-title">Pillar 2</div><div class="answer-box" style="min-height:12mm;"></div></div>
+      <div class="col-box"><div class="col-box-title">Pillar 3</div><div class="answer-box" style="min-height:12mm;"></div></div>
+    </div>
+  </div>
+
+  <hr class="rule">
+
+  <div class="lkpd-header basic-hdr">
+    <div class="lbl">LKPD · Pertemuan 5</div><div class="ttl">Copywriting & Storytelling</div>
+  </div>
+  <div class="lkpd-section">
+    <div class="lkpd-section-title">Latihan 3 Framework</div>
+    <div class="three-col">
+      <div class="col-box" style="border-top:3px solid var(--accent);">
+        <div class="col-box-title">AIDA</div><div class="answer-box" style="min-height:20mm;"></div>
+      </div>
+      <div class="col-box" style="border-top:3px solid var(--teal);">
+        <div class="col-box-title">PAS</div><div class="answer-box" style="min-height:20mm;"></div>
+      </div>
+      <div class="col-box" style="border-top:3px solid var(--gold);">
+        <div class="col-box-title">Storytelling</div><div class="answer-box" style="min-height:20mm;"></div>
+      </div>
+    </div>
+  </div>
+
+  <hr class="rule">
+
+  <div class="lkpd-header basic-hdr">
+    <div class="lbl">LKPD · Pertemuan 6</div><div class="ttl">Social Media & Short Video Marketing</div>
+  </div>
+  <div class="lkpd-section">
+    <div class="lkpd-section-title">Brief Produksi Reels/TikTok</div>
+    <div class="two-col">
+      <div>
+        <div class="answer-line"></div><div style="font-size:7pt;color:var(--slate);margin-bottom:1mm;">Topik Konten</div>
+        <div class="answer-line"></div><div style="font-size:7pt;color:var(--slate);margin-bottom:1mm;">Hook (3 detik pertama)</div>
+        <div class="answer-line"></div><div style="font-size:7pt;color:var(--slate);margin-bottom:1mm;">CTA di Akhir Video</div>
+      </div>
+      <div>
+        <div class="answer-box" style="min-height:14mm;"></div>
+        <div style="font-size:7pt;color:var(--slate);margin-bottom:1mm;">Script/Poin Utama Video</div>
+        <div class="answer-line"></div><div style="font-size:7pt;color:var(--slate);">Link Konten yang Dipublish</div>
+      </div>
+    </div>
+  </div>
+
+  <hr class="rule">
+
+  <div class="lkpd-header basic-hdr">
+    <div class="lbl">LKPD · Pertemuan 7 & 8</div><div class="ttl">Creative Production & Mini Campaign Project</div>
+  </div>
+  <div class="lkpd-section">
+    <div class="lkpd-section-title">Log Produksi Konten (P7) + Campaign Brief (P8)</div>
+    <div class="two-col">
+      <div>
+        <p style="font-size:8.5pt;font-weight:600;color:var(--teal);">P7 — Konten yang Diproduksi</p>
+        <div class="answer-line"></div><div style="font-size:7pt;margin-bottom:1mm;">Link/Screenshot Carousel Post</div>
+        <div class="answer-line"></div><div style="font-size:7pt;margin-bottom:1mm;">Link/Screenshot Story</div>
+        <div class="answer-line"></div><div style="font-size:7pt;">Link Video Pendek</div>
+      </div>
+      <div>
+        <p style="font-size:8.5pt;font-weight:600;color:var(--accent);">P8 — Mini Campaign Brief</p>
+        <div class="answer-line"></div><div style="font-size:7pt;margin-bottom:1mm;">Tujuan Campaign</div>
+        <div class="answer-line"></div><div style="font-size:7pt;margin-bottom:1mm;">Target Audiens</div>
+        <div class="answer-line"></div><div style="font-size:7pt;margin-bottom:1mm;">Pesan Utama</div>
+        <div class="answer-line"></div><div style="font-size:7pt;">KPI Target</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="pg-footer">Halaman 63</div>
+</section>
+
+<section class="page">
+  <div class="pg-header">G. LKPD — Level Intermediate & Advance</div>
+
+  <div class="lkpd-header inter-hdr">
+    <div class="lbl">LKPD · Pertemuan 9–11 · Level Intermediate</div>
+    <div class="ttl">Marketing Funnel · Advanced Content · SEO</div>
+  </div>
+  <div class="two-col">
+    <div class="lkpd-section">
+      <div class="lkpd-section-title">P9 — Marketing Funnel Map</div>
+      <table style="font-size:8pt;">
+        <thead><tr><th>Tahap</th><th>Konten</th><th>Channel</th></tr></thead>
+        <tbody>
+          <tr><td>TOFU</td><td style="height:8mm;"></td><td></td></tr>
+          <tr><td>MOFU</td><td style="height:8mm;"></td><td></td></tr>
+          <tr><td>BOFU</td><td style="height:8mm;"></td><td></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="lkpd-section">
+      <div class="lkpd-section-title">P11 — Keyword Research Sheet</div>
+      <table style="font-size:8pt;">
+        <thead><tr><th>Keyword</th><th>Vol</th><th>Intent</th><th>KD</th></tr></thead>
+        <tbody>
+          <tr><td style="height:7mm;"></td><td></td><td></td><td></td></tr>
+          <tr><td style="height:7mm;"></td><td></td><td></td><td></td></tr>
+          <tr><td style="height:7mm;"></td><td></td><td></td><td></td></tr>
+          <tr><td style="height:7mm;"></td><td></td><td></td><td></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="lkpd-header inter-hdr">
+    <div class="lbl">LKPD · Pertemuan 13–14 · Level Intermediate</div>
+    <div class="ttl">Meta Ads & Google Ads Setup Log</div>
+  </div>
+  <div class="two-col">
+    <div class="lkpd-section">
+      <div class="lkpd-section-title">Meta Ads Campaign Log</div>
+      <div class="answer-line"></div><div style="font-size:7pt;margin-bottom:1mm;">Campaign Name</div>
+      <div class="answer-line"></div><div style="font-size:7pt;margin-bottom:1mm;">Objective</div>
+      <div class="answer-line"></div><div style="font-size:7pt;margin-bottom:1mm;">Target Audience</div>
+      <div class="answer-line"></div><div style="font-size:7pt;margin-bottom:1mm;">Daily Budget</div>
+      <div class="answer-line"></div><div style="font-size:7pt;">Ad Format</div>
+    </div>
+    <div class="lkpd-section">
+      <div class="lkpd-section-title">Google Search Ads Log</div>
+      <div class="answer-line"></div><div style="font-size:7pt;margin-bottom:1mm;">Campaign Name</div>
+      <div class="answer-line"></div><div style="font-size:7pt;margin-bottom:1mm;">Ad Group 1 Keywords</div>
+      <div class="answer-box" style="min-height:10mm;"></div>
+      <div class="answer-line"></div><div style="font-size:7pt;">Bidding Strategy</div>
+    </div>
+  </div>
+
+  <hr class="rule">
+
+  <div class="lkpd-header adv-hdr">
+    <div class="lbl">LKPD · Pertemuan 17–24 · Level Advance</div>
+    <div class="ttl">Growth Strategy · Advanced Ads · Analytics · Final Project</div>
+  </div>
+  <div class="three-col">
+    <div class="lkpd-section">
+      <div class="lkpd-section-title">P17 — AARRR Audit</div>
+      <table style="font-size:8pt;">
+        <thead><tr><th>Tahap</th><th>Status Saat Ini</th></tr></thead>
+        <tbody>
+          <tr><td>Acquisition</td><td style="height:7mm;"></td></tr>
+          <tr><td>Activation</td><td style="height:7mm;"></td></tr>
+          <tr><td>Retention</td><td style="height:7mm;"></td></tr>
+          <tr><td>Revenue</td><td style="height:7mm;"></td></tr>
+          <tr><td>Referral</td><td style="height:7mm;"></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="lkpd-section">
+      <div class="lkpd-section-title">P21 — GA4 Setup Checklist</div>
+      <table style="font-size:8pt;">
+        <tbody>
+          <tr><td>Buat properti GA4</td><td>☐ Selesai</td></tr>
+          <tr><td>Install Google Tag</td><td>☐ Selesai</td></tr>
+          <tr><td>Verifikasi DebugView</td><td>☐ Selesai</td></tr>
+          <tr><td>Set conversion event</td><td>☐ Selesai</td></tr>
+          <tr><td>Link ke Google Ads</td><td>☐ Selesai</td></tr>
+          <tr><td>Buat Looker Dashboard</td><td>☐ Selesai</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="lkpd-section">
+      <div class="lkpd-section-title">P24 — Final Project Brief</div>
+      <div class="answer-line"></div><div style="font-size:7pt;margin-bottom:1mm;">Brand/Bisnis</div>
+      <div class="answer-line"></div><div style="font-size:7pt;margin-bottom:1mm;">Objective</div>
+      <div class="answer-line"></div><div style="font-size:7pt;margin-bottom:1mm;">Budget Total</div>
+      <div class="answer-box" style="min-height:14mm;"></div>
+      <div style="font-size:7pt;">Channel Strategy</div>
+    </div>
+  </div>
+
+  <div class="lkpd-section" style="background:rgba(201,168,76,0.08);border:1px solid var(--gold);margin-top:3mm;">
+    <div class="lkpd-section-title" style="color:var(--navy);">Catatan Mentor — Level Advance</div>
+    <div class="answer-box" style="min-height:10mm;"></div>
+    <div style="display:flex;gap:8mm;">
+      <div style="flex:1;"><div class="answer-line"></div><div style="font-size:7pt;">Nilai Akhir Program</div></div>
+      <div style="flex:1;"><div class="answer-line"></div><div style="font-size:7pt;">Predikat</div></div>
+      <div style="flex:1;"><div class="answer-line"></div><div style="font-size:7pt;">Rekomendasi Karier</div></div>
+    </div>
+  </div>
+
+  <div class="pg-footer">Halaman 65</div>
+</section>
+
+<!-- SCRIPT SECTION -->
+<section class="page">
+  <div class="pg-header">H. Script Pemateri</div>
+  <div class="chapter-header">
+    <div class="chapter-label">Bagian H</div>
+    <div class="chapter-title">Script <span class="accent">Pemateri</span></div>
+  </div>
+
+  <div class="info-box">
+    <span class="box-label">Panduan Penggunaan Script</span>
+    Script pemateri adalah panduan naratif bagi trainer/mentor dalam menyampaikan materi. Script ini bersifat fleksibel — trainer dapat mengadaptasi bahasa sesuai gaya komunikasinya sendiri sambil tetap menyampaikan substansi yang tertera. Teks dalam tanda kutip adalah contoh kalimat yang dapat diucapkan langsung.
+  </div>
+
+  <!-- Script P1 -->
+  <div class="pertemuan-header" style="margin-top:4mm;">
+    <div class="pertemuan-num">01</div>
+    <div><span class="pertemuan-level">BASIC</span><div class="pertemuan-name">Digital Marketing Fundamentals & Digital Mindset</div></div>
+    <div class="pertemuan-dur">Script</div>
+  </div>
+
+  <div class="script-block">
+    <div class="script-label">PEMBUKAAN (15 Menit)</div>
+    <div class="script-text">"Halo semua, selamat datang di Program Digital Marketing Edu Kreasi Akademi! Saya [nama trainer], dan dalam 24 pertemuan ke depan, kita akan sama-sama belajar bagaimana memasarkan produk dan jasa secara digital — dari nol, sampai Anda bisa menjalankan campaign profesional sendiri."</div>
+    <div class="script-note">Ice breaking: "Sebelum mulai, saya ingin tahu — sebutkan 1 brand digital Indonesia yang Anda kagumi dan alasannya. Siapa yang mau mulai?" Catat jawaban di whiteboard untuk referensi materi.</div>
+  </div>
+
+  <div class="script-block">
+    <div class="script-label">PENYAMPAIAN MATERI UTAMA</div>
+    <div class="script-text">"Oke, pertanyaan pertama: apakah kalian tahu perbedaan antara marketing dan berjualan? Marketing adalah proses membangun kesadaran, ketertarikan, dan kepercayaan — baru kemudian penjualan terjadi. Digital Marketing adalah semua proses itu yang dilakukan melalui media digital."</div>
+    <div class="script-note">[Tampilkan slide evolusi Marketing 1.0–6.0] "Lihat bagaimana marketing berevolusi — dari fokus pada produk, ke konsumen, ke nilai, ke teknologi AI, dan sekarang ke era immersive. Kita hidup di era yang paling menarik dalam sejarah marketing."</div>
+  </div>
+
+  <div class="script-block">
+    <div class="script-label">PENJELASAN OWNED / EARNED / PAID MEDIA</div>
+    <div class="script-text">"Ada tiga jenis media digital yang harus Anda kuasai. Pertama, Owned Media — ini adalah aset yang Anda miliki: website, akun Instagram, email list. Kedua, Earned Media — eksposur yang Anda 'menangkan' karena orang lain menyebut atau menyebarkan konten Anda. Ketiga, Paid Media — iklan berbayar seperti Google Ads dan Meta Ads."</div>
+  </div>
+
+  <div class="script-block">
+    <div class="script-label">PANDUAN PRAKTIK (Google Trends)</div>
+    <div class="script-note">"Sekarang buka Google Trends di laptop/HP kalian. Kita akan cek tren keyword untuk niche bisnis masing-masing. [Demo screen] Saya ketik 'skincare lokal' — lihat, tren naik signifikan sejak 2022. Sekarang giliran kalian — cari keyword yang relevan dengan bisnis kalian."</div>
+    <div class="script-note">[Berikan 15 menit untuk eksplorasi mandiri, trainer berkeliling dan membantu]</div>
+  </div>
+
+  <div class="script-block">
+    <div class="script-label">STUDI KASUS</div>
+    <div class="script-text">"Mari kita lihat contoh nyata. Warung Pintar — toko kelontong biasa. Dengan memanfaatkan digital marketing: aplikasi pemesanan, konten edukasi pemilik warung di media sosial, dan program afiliasi — mereka berhasil memberdayakan ribuan warung di Indonesia. Pelajaran: digital marketing bukan hanya untuk brand besar."</div>
+  </div>
+
+  <div class="script-block">
+    <div class="script-label">PENUTUP (15 Menit)</div>
+    <div class="script-text">"Sebelum kita tutup, saya ingin setiap orang menyebutkan 1 hal yang paling berkesan dari hari ini. Satu kata atau satu kalimat saja." [Lakukan round-table singkat] "Tugas untuk pertemuan berikutnya: pilih 1 bisnis yang ingin Anda kembangkan secara digital sepanjang program ini. Buat analisis singkat kehadiran digitalnya saat ini. Kita ketemu di Pertemuan 2 untuk belajar mengenal target pasar!"</div>
+  </div>
+
+  <div class="pg-footer">Halaman 73</div>
+</section>
+
+<section class="page">
+  <div class="pg-header">H. Script Pemateri — Panduan Semua Pertemuan</div>
+  <div class="chapter-header">
+    <div class="chapter-label">Bagian H — Script Ringkasan</div>
+    <div class="chapter-title">Framework Script <span class="accent">Setiap Pertemuan</span></div>
+  </div>
+
+  <div class="gold-box">
+    <span class="box-label">Formula Script Standar</span>
+    Setiap pertemuan menggunakan formula yang sama: <strong>Sambut → Review → Hook → Materi → Demonstrasi → Praktik → Studi Kasus → Feedback → Tugas → Tutup.</strong> Trainer mengisi konten spesifik sesuai topik pertemuan.
+  </div>
+
+  <div class="section-title">Template Script Universal</div>
+
+  <div class="script-block">
+    <div class="script-label">1. PEMBUKAAN (5 menit)</div>
+    <div class="script-text">"Selamat datang di Pertemuan [N] — [Topik]. Hari ini kita akan [sebutkan tujuan pembelajaran dalam 1 kalimat sederhana]. Tapi sebelumnya, ada yang masih ingat apa yang kita pelajari minggu lalu?"</div>
+    <div class="script-note">→ Minta 2–3 peserta merangkum materi sebelumnya. Validasi dan tambahkan jika ada yang kurang.</div>
+  </div>
+
+  <div class="script-block">
+    <div class="script-label">2. HOOK MATERI (3 menit)</div>
+    <div class="script-text">"Sebelum kita masuk ke materi, saya punya pertanyaan/fakta/cerita yang menarik..." [Sampaikan 1 fakta mengejutkan, pertanyaan provokatif, atau cerita relevan tentang topik hari ini]</div>
+    <div class="script-note">→ Tujuan: membangun rasa ingin tahu peserta sebelum materi dimulai.</div>
+  </div>
+
+  <div class="script-block">
+    <div class="script-label">3. PENYAMPAIAN MATERI (25 menit)</div>
+    <div class="script-note">→ Sampaikan materi dalam format TIGA blok: Konsep (apa itu?) → Mengapa penting? → Bagaimana caranya? Gunakan visual, analogi, dan contoh nyata brand Indonesia. Hentikan setiap 10 menit untuk sesi tanya jawab singkat.</div>
+  </div>
+
+  <div class="script-block">
+    <div class="script-label">4. DEMONSTRASI LIVE (10 menit)</div>
+    <div class="script-text">"Oke sekarang saya akan tunjukkan langsung di layar bagaimana caranya..." [Screen sharing/demo tools yang relevan]</div>
+    <div class="script-note">→ Pastikan peserta melihat sebelum mereka mencoba sendiri. Minta peserta yang sudah paham untuk membantu yang belum.</div>
+  </div>
+
+  <div class="script-block">
+    <div class="script-label">5. PRAKTIK PESERTA (30–40 menit)</div>
+    <div class="script-text">"Sekarang giliran kalian. [Jelaskan instruksi praktik dengan spesifik]. Saya beri waktu [X] menit. Kalau ada yang bingung, angkat tangan atau chat saya."</div>
+    <div class="script-note">→ Trainer berkeliling (offline) atau monitoring screen (online). Berikan encouragement dan bantu yang kesulitan.</div>
+  </div>
+
+  <div class="script-block">
+    <div class="script-label">6. STUDI KASUS (15 menit)</div>
+    <div class="script-text">"Bagus! Sekarang kita lihat bagaimana brand nyata menerapkan ini..." [Presentasikan studi kasus pertemuan tersebut]</div>
+    <div class="script-note">→ Ajukan pertanyaan diskusi: "Apa yang bisa kita pelajari dari sini? Bagaimana kalian akan menerapkannya untuk bisnis kalian?"</div>
+  </div>
+
+  <div class="script-block">
+    <div class="script-label">7. FEEDBACK & PENUTUP (15 menit)</div>
+    <div class="script-text">"Sebelum kita tutup, tunjukkan 1 output terbaik yang Anda hasilkan hari ini." [Pilih 2–3 peserta untuk showcase] "Feedback saya untuk pekerjaan [nama]: [berikan feedback spesifik dan konstruktif]."</div>
+    <div class="script-note">→ Pengumuman tugas: "Tugas kalian adalah [sebutkan tugas spesifik]. Dikumpulkan sebelum pertemuan berikutnya di [platform]. Sampai ketemu di Pertemuan [N+1]!"</div>
+  </div>
+
+  <div class="section-title">Hook Materi per Topik — Quick Reference</div>
+  <table>
+    <thead><tr><th>Ptm</th><th>Topik</th><th>Hook Pembuka yang Disarankan</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>Digital Marketing Fundamentals</td><td>"90% keputusan beli konsumen Indonesia dipengaruhi konten digital — bahkan sebelum masuk toko."</td></tr>
+      <tr><td>2</td><td>Customer Persona</td><td>"Berapa banyak dari kalian yang pernah melihat iklan yang terasa seperti dibuat khusus untuk Anda? Itulah kekuatan persona."</td></tr>
+      <tr><td>3</td><td>Digital Branding</td><td>"Sebuah brand lokal bisa menjual produk seharga 10x lebih mahal dari kompetitor hanya karena branding. Namanya Apple."</td></tr>
+      <tr><td>5</td><td>Copywriting</td><td>"Satu perubahan kecil pada headline bisa meningkatkan konversi 300%. Hari ini saya ajari cara menulis headline itu."</td></tr>
+      <tr><td>11</td><td>SEO</td><td>"75% pengguna tidak pernah scroll ke halaman 2 Google. Hari ini kita belajar cara masuk halaman 1."</td></tr>
+      <tr><td>13</td><td>Meta Ads</td><td>"Dengan budget Rp 100 ribu, kita bisa menjangkau 10.000 orang yang tepat sasaran. Inilah kekuatan Meta Ads."</td></tr>
+      <tr><td>21</td><td>Marketing Analytics</td><td>"Data tanpa interpretasi hanyalah angka. Hari ini kita belajar mengubah angka menjadi keputusan bisnis senilai jutaan rupiah."</td></tr>
+      <tr><td>24</td><td>Final Project</td><td>"Hari ini adalah hari Anda — ini bukan ujian, ini adalah showcase. Anda sudah memiliki semua yang dibutuhkan."</td></tr>
+    </tbody>
+  </table>
+
+  <div class="pg-footer">Halaman 74</div>
+</section>
+
+<section class="page">
+  <div class="pg-header">I. Sistem Penilaian & Rubrik</div>
+  <div class="chapter-header">
+    <div class="chapter-label">Bagian I</div>
+    <div class="chapter-title">Sistem Penilaian & <span class="accent">Rubrik</span></div>
+  </div>
+
+  <div class="section-title">I.1 Bobot Penilaian</div>
+  <table>
+    <thead><tr><th>Komponen</th><th>Bobot</th><th>Deskripsi</th><th>Keterangan</th></tr></thead>
+    <tbody>
+      <tr><td class="bold">Kehadiran</td><td>15%</td><td>Partisipasi aktif di setiap pertemuan</td><td>Minimal 80% hadir</td></tr>
+      <tr><td class="bold">Tugas Mandiri</td><td>25%</td><td>Tugas dari 24 pertemuan, nilai rata-rata</td><td>Dikumpulkan max 48 jam</td></tr>
+      <tr><td class="bold">Praktik In-Class</td><td>20%</td><td>Output praktik langsung selama kelas</td><td>Dinilai real-time</td></tr>
+      <tr><td class="bold">Project per Level</td><td>20%</td><td>Mini Portfolio, Campaign Plan, Final Portfolio</td><td>Dipresentasikan di P-8/16/24</td></tr>
+      <tr><td class="bold">Final Project</td><td>20%</td><td>Integrated Digital Marketing Campaign</td><td>Presentasi panel P-24</td></tr>
+    </tbody>
+  </table>
+
+  <div class="section-title">I.2 Rubrik Penilaian Komprehensif</div>
+  <div class="two-col">
+    <div>
+      <div class="rubrik-level">
+        <div class="rubrik-score">90–100<small>SANGAT BAIK</small></div>
+        <div><strong>Melampaui Ekspektasi:</strong> Output lengkap, akurat, dan menampilkan wawasan atau kreativitas tambahan. Siap diimplementasikan tanpa revisi mayor. Peserta mampu menjelaskan keputusan di balik setiap pilihan.</div>
+      </div>
+      <div class="rubrik-level">
+        <div class="rubrik-score" style="background:var(--teal);">75–89<small>BAIK</small></div>
+        <div><strong>Memenuhi Standar:</strong> Output lengkap dan benar. Semua kriteria terpenuhi. Minor error pada detail teknis yang tidak mempengaruhi kualitas keseluruhan. Peserta memahami konsep dengan baik.</div>
+      </div>
+    </div>
+    <div>
+      <div class="rubrik-level">
+        <div class="rubrik-score" style="background:var(--gold);color:var(--navy);">60–74<small>CUKUP</small></div>
+        <div><strong>Memadai:</strong> Output ada namun beberapa kriteria kurang terpenuhi. Tools digunakan namun belum optimal. Perlu revisi sebelum dapat diimplementasikan. Pemahaman konsep masih dangkal.</div>
+      </div>
+      <div class="rubrik-level">
+        <div class="rubrik-score" style="background:var(--accent);">0–59<small>KURANG</small></div>
+        <div><strong>Di Bawah Standar:</strong> Output tidak selesai atau mengandung kesalahan fundamental. Tools tidak digunakan, output tidak relevan, atau tugas tidak dikumpulkan. Perlu remedial.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-title">I.3 Rubrik Final Project (Level Advance — Pertemuan 24)</div>
+  <table>
+    <thead>
+      <tr><th>Aspek</th><th>Bobot</th><th>90–100</th><th>75–89</th><th>60–74</th></tr>
+    </thead>
+    <tbody>
+      <tr><td class="bold">Market Analysis & Persona</td><td>15%</td><td>Data primer+sekunder, 2+ persona detail</td><td>Data sekunder lengkap, 2 persona memadai</td><td>Data kurang, 1 persona sederhana</td></tr>
+      <tr><td class="bold">Content Strategy</td><td>15%</td><td>Pillar + calendar 30 hari + 5 jenis konten</td><td>Pillar + calendar 2 minggu + 3 jenis</td><td>Content plan ada tapi tidak terstruktur</td></tr>
+      <tr><td class="bold">SEO Plan</td><td>15%</td><td>30+ keyword, cluster, 3 content brief SEO</td><td>15+ keyword, map sederhana, 1 brief</td><td>10 keyword tanpa prioritisasi</td></tr>
+      <tr><td class="bold">Ads Plan (Google+Meta)</td><td>20%</td><td>Kedua platform lengkap: targeting, creative, KPI</td><td>1 platform lengkap, 1 sederhana</td><td>Ada ads plan tapi tidak detail</td></tr>
+      <tr><td class="bold">Analytics & Automation</td><td>15%</td><td>GA4 + Looker Studio + automation workflow</td><td>KPI jelas + rencana tracking memadai</td><td>KPI ada, tracking belum konkret</td></tr>
+      <tr><td class="bold">Presentasi</td><td>20%</td><td>Slide profesional, narasi kuat, Q&A percaya diri</td><td>Slide baik, narasi jelas, Q&A dijawab</td><td>Slide sederhana, narasi kurang runtut</td></tr>
+    </tbody>
+  </table>
+
+  <div class="pg-footer">Halaman 85</div>
+</section>
+
+<section class="page">
+  <div class="pg-header">I. Evaluasi Peserta & Kriteria Kelulusan</div>
+
+  <div class="section-title">I.4 Formulir Evaluasi Peserta</div>
+  <div class="two-col" style="margin-bottom:3mm;">
+    <div>
+      <div class="answer-line"></div><div style="font-size:7.5pt;color:var(--slate);">Nama Peserta</div>
+      <div class="answer-line"></div><div style="font-size:7.5pt;color:var(--slate);">Level</div>
+      <div class="answer-line"></div><div style="font-size:7.5pt;color:var(--slate);">Angkatan / Periode</div>
+    </div>
+    <div>
+      <div class="answer-line"></div><div style="font-size:7.5pt;color:var(--slate);">Nama Mentor</div>
+      <div class="answer-line"></div><div style="font-size:7.5pt;color:var(--slate);">Tanggal Evaluasi</div>
+    </div>
+  </div>
+
+  <table>
+    <thead><tr><th>No.</th><th>Komponen Penilaian</th><th>Bobot</th><th>Nilai (0–100)</th><th>Nilai Tertimbang</th><th>Catatan</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>Kehadiran</td><td>15%</td><td style="height:8mm;"></td><td></td><td></td></tr>
+      <tr><td>2</td><td>Tugas Mandiri (rata-rata)</td><td>25%</td><td></td><td></td><td></td></tr>
+      <tr><td>3</td><td>Praktik In-Class</td><td>20%</td><td></td><td></td><td></td></tr>
+      <tr><td>4</td><td>Project per Level</td><td>20%</td><td></td><td></td><td></td></tr>
+      <tr><td>5</td><td>Final Project</td><td>20%</td><td></td><td></td><td></td></tr>
+      <tr><td class="bold" colspan="2">NILAI AKHIR</td><td class="bold">100%</td><td class="bold" style="height:10mm;"></td><td class="bold"></td><td></td></tr>
+    </tbody>
+  </table>
+
+  <div class="two-col" style="margin-top:3mm;">
+    <div>
+      <div class="sub-title">Penilaian Kualitatif Mentor</div>
+      <div class="answer-box" style="min-height:20mm;"></div>
+      <p style="font-size:8.5pt;margin-top:2mm;"><strong>Kekuatan utama peserta:</strong></p>
+      <div class="answer-box" style="min-height:12mm;"></div>
+      <p style="font-size:8.5pt;margin-top:2mm;"><strong>Area yang perlu dikembangkan:</strong></p>
+      <div class="answer-box" style="min-height:12mm;"></div>
+    </div>
+    <div>
+      <div class="sub-title">Rekomendasi</div>
+      <div class="col-box" style="margin-bottom:2mm;border-top:3px solid var(--navy);">
+        <div class="col-box-title">Karier yang Direkomendasikan</div>
+        <ul style="font-size:8.5pt;">
+          <li>☐ Digital Marketing Specialist</li>
+          <li>☐ Content Creator</li>
+          <li>☐ Social Media Manager</li>
+          <li>☐ SEO Specialist</li>
+          <li>☐ Paid Ads Specialist</li>
+          <li>☐ Freelancer Digital Marketing</li>
+          <li>☐ Marketing Automation Specialist</li>
+          <li>☐ Digital Marketing Entrepreneur</li>
+        </ul>
+      </div>
+      <div class="answer-line"></div><div style="font-size:7pt;color:var(--slate);">Tanda Tangan Mentor</div>
+    </div>
+  </div>
+
+  <div class="section-title" style="margin-top:4mm;">I.5 Kriteria Kelulusan & Sertifikasi</div>
+  <div class="two-col">
+    <div class="gold-box">
+      <span class="box-label">Syarat Kelulusan</span>
+      <ul style="font-size:9pt;">
+        <li>Kehadiran minimal <strong>80%</strong> dari total pertemuan per level</li>
+        <li>Nilai rata-rata tugas minimal <strong>70</strong></li>
+        <li>Menyelesaikan dan mempresentasikan <strong>Project per Level</strong></li>
+        <li>Tidak ada tugas yang tidak dikumpulkan lebih dari <strong>3 pertemuan</strong></li>
+        <li>Menyelesaikan <strong>Final Project</strong> (Level Advance)</li>
+      </ul>
+    </div>
+    <div class="teal-box">
+      <span class="box-label">Konversi Nilai & Predikat</span>
+      <table style="font-size:8.5pt;margin:0;">
+        <tbody>
+          <tr><td class="bold">90–100</td><td>A</td><td>Sangat Kompeten + Rekomendasi</td></tr>
+          <tr><td class="bold">75–89</td><td>B</td><td>Kompeten — Sertifikat Kompetensi</td></tr>
+          <tr><td class="bold">60–74</td><td>C</td><td>Cukup Kompeten — Sertifikat Partisipasi</td></tr>
+          <tr><td class="bold">&lt; 60</td><td>D</td><td>Belum Kompeten — Remedial</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="section-title">I.6 Evaluasi Program</div>
+  <div class="three-col">
+    <div class="col-box">
+      <div class="col-box-title">Evaluasi Mentor</div>
+      <p style="font-size:8.5pt;">Dilakukan di akhir setiap level melalui: observasi proses belajar peserta, analisis nilai tugas, dan catatan perkembangan individu.</p>
+    </div>
+    <div class="col-box">
+      <div class="col-box-title">Evaluasi Peserta terhadap Program</div>
+      <p style="font-size:8.5pt;">Survei kepuasan peserta (Google Form) di akhir setiap level: kualitas materi, mentor, tools, dan saran perbaikan.</p>
+    </div>
+    <div class="col-box">
+      <div class="col-box-title">Evaluasi Program</div>
+      <p style="font-size:8.5pt;">Tim kurikulum mengevaluasi program setiap angkatan: Net Promoter Score, tingkat kelulusan, dan outcome karier peserta 3 bulan pasca program.</p>
+    </div>
+  </div>
+
+  <div class="pg-footer">Halaman 86</div>
+</section>
+
+<section class="page">
+  <div class="pg-header">J. Portofolio Lulusan & Kode Etik</div>
+  <div class="chapter-header">
+    <div class="chapter-label">Bagian J</div>
+    <div class="chapter-title">Portofolio Lulusan & Kode Etik <span class="accent">Digital Marketer</span></div>
+  </div>
+
+  <div class="section-title">J.1 Portofolio Lulusan Program</div>
+  <p>Setiap peserta yang menyelesaikan program Digital Marketing Edu Kreasi Akademi akan memiliki portofolio nyata yang mencerminkan kompetensi mereka kepada calon klien atau pemberi kerja:</p>
+
+  <div class="three-col">
+    <div class="col-box" style="border-top:3px solid var(--navy);">
+      <div class="col-box-title">Level Basic</div>
+      <ul style="font-size:8.5pt;">
+        <li>Customer Persona Document (2 persona)</li>
+        <li>Brand Identity Document</li>
+        <li>Content Calendar (30 hari)</li>
+        <li>Copywriting Portfolio (5+ copy)</li>
+        <li>Social Media Portfolio (konten published)</li>
+        <li>Mini Campaign Proposal</li>
+      </ul>
+    </div>
+    <div class="col-box" style="border-top:3px solid var(--teal);">
+      <div class="col-box-title">Level Intermediate</div>
+      <ul style="font-size:8.5pt;">
+        <li>Marketing Funnel & Journey Map</li>
+        <li>SEO Keyword Research Document</li>
+        <li>Landing Page (live URL)</li>
+        <li>Meta Ads Campaign (live/simulasi)</li>
+        <li>Google Ads Campaign (live/simulasi)</li>
+        <li>Digital Campaign Plan Presentation</li>
+      </ul>
+    </div>
+    <div class="col-box" style="border-top:3px solid #6b3a1a;">
+      <div class="col-box-title">Level Advance</div>
+      <ul style="font-size:8.5pt;">
+        <li>Growth Strategy Document</li>
+        <li>Brand Strategy Document</li>
+        <li>Technical SEO Audit Report</li>
+        <li>Marketing Analytics Dashboard</li>
+        <li>Automation Workflow System</li>
+        <li>Final Integrated Campaign Plan</li>
+        <li>Freelancer Rate Card & Proposal</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="gold-box" style="margin-top:3mm;">
+    <span class="box-label">Cara Mengemas Portofolio</span>
+    Semua output dikompilasi dalam satu folder Google Drive atau platform portofolio (Notion, Behance, website pribadi). Setiap item diberi deskripsi singkat: konteks proyek, peran peserta, tools yang digunakan, dan hasil yang dicapai. Portofolio yang baik adalah bukti kompetensi yang lebih kuat dari sertifikat manapun.
+  </div>
+
+  <div class="section-title" style="margin-top:4mm;">J.2 Kode Etik Digital Marketer</div>
+  <p>Sebagai Digital Marketer profesional, peserta lulusan Edu Kreasi Akademi berkomitmen untuk:</p>
+
+  <div class="two-col">
+    <div>
+      <div class="phase-block">
+        <div class="phase-num">1</div>
+        <div class="phase-content">
+          <div class="phase-title">Etika Membuat Konten</div>
+          <p style="font-size:9pt;">Tidak menyebarkan informasi yang menyesatkan, hoaks, atau clickbait yang merugikan konsumen. Konten yang dibuat harus jujur, akurat, dan bermanfaat bagi audiens.</p>
+        </div>
+      </div>
+      <div class="phase-block">
+        <div class="phase-num">2</div>
+        <div class="phase-content">
+          <div class="phase-title">Hak Cipta Digital</div>
+          <p style="font-size:9pt;">Menghormati hak cipta konten orang lain. Tidak menggunakan gambar, musik, atau konten tanpa izin atau lisensi yang sesuai. Selalu memberikan kredit kepada pembuat asli.</p>
+        </div>
+      </div>
+      <div class="phase-block">
+        <div class="phase-num">3</div>
+        <div class="phase-content">
+          <div class="phase-title">Validasi Informasi</div>
+          <p style="font-size:9pt;">Memverifikasi fakta, data, dan klaim sebelum dipublikasikan. Mengutip sumber yang kredibel dan transparan tentang keterbatasan informasi yang disampaikan.</p>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="phase-block">
+        <div class="phase-num">4</div>
+        <div class="phase-content">
+          <div class="phase-title">Penggunaan AI yang Bertanggung Jawab</div>
+          <p style="font-size:9pt;">Menggunakan AI sebagai alat bantu, bukan pengganti pemikiran kritis. Transparan tentang penggunaan AI dalam konten. Tidak menggunakan AI untuk menyebarkan disinformasi atau deepfake.</p>
+        </div>
+      </div>
+      <div class="phase-block">
+        <div class="phase-num">5</div>
+        <div class="phase-content">
+          <div class="phase-title">Perlindungan Data Pelanggan</div>
+          <p style="font-size:9pt;">Mengelola data pelanggan dengan aman dan hanya menggunakannya sesuai tujuan yang diizinkan. Mematuhi regulasi perlindungan data yang berlaku (UU PDP Indonesia).</p>
+        </div>
+      </div>
+      <div class="phase-block">
+        <div class="phase-num">6</div>
+        <div class="phase-content">
+          <div class="phase-title">Profesionalisme Digital</div>
+          <p style="font-size:9pt;">Menjaga reputasi profesional di semua platform digital. Memberikan layanan terbaik kepada klien. Terus belajar dan beradaptasi dengan perkembangan industri digital.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="pg-footer">Halaman 88</div>
+</section>
+
+<section class="page sertifikat-page">
+  <div class="sertifikat-border">
+    <div class="sertifikat-corner tl"></div>
+    <div class="sertifikat-corner tr"></div>
+    <div class="sertifikat-corner bl"></div>
+    <div class="sertifikat-corner br"></div>
+
+    <div style="text-align:center;">
+      <div style="font-family:'JetBrains Mono',monospace;font-size:7.5pt;color:rgba(255,255,255,0.4);letter-spacing:4px;text-transform:uppercase;margin-bottom:3mm;">Edu Kreasi Akademi — Lembaga Pelatihan Kompetensi</div>
+      <div style="width:80px;height:1px;background:rgba(201,168,76,0.4);margin:0 auto 4mm;"></div>
+      <div style="font-family:'Playfair Display',serif;font-size:36pt;font-weight:900;color:var(--gold);letter-spacing:4px;">SERTIFIKAT</div>
+      <div style="font-family:'JetBrains Mono',monospace;font-size:8pt;letter-spacing:5px;text-transform:uppercase;color:rgba(255,255,255,0.45);margin-top:2mm;">KOMPETENSI PROFESIONAL</div>
+    </div>
+
+    <div style="text-align:center;flex:1;display:flex;flex-direction:column;justify-content:center;padding:8mm 0;">
+      <div style="font-size:8.5pt;color:rgba(255,255,255,0.4);font-family:'JetBrains Mono',monospace;letter-spacing:3px;text-transform:uppercase;margin-bottom:4mm;">Diberikan kepada</div>
+      <div style="border-bottom:1px solid rgba(201,168,76,0.5);width:120mm;margin:0 auto 3mm;"></div>
+      <div style="font-family:'Playfair Display',serif;font-size:26pt;color:white;font-style:italic;margin:3mm 0;">Nama Lengkap Peserta</div>
+      <div style="border-bottom:1px solid rgba(201,168,76,0.5);width:120mm;margin:0 auto 3mm;"></div>
+      <div style="font-size:7.5pt;letter-spacing:3px;text-transform:uppercase;color:rgba(255,255,255,0.4);font-family:'JetBrains Mono',monospace;">Nama Peserta</div>
+      <div style="margin:6mm 0;font-size:9.5pt;color:rgba(255,255,255,0.6);line-height:2;">Telah berhasil menyelesaikan program pelatihan</div>
+      <div style="font-family:'Playfair Display',serif;font-size:18pt;color:white;font-style:italic;margin-bottom:2mm;">Digital Marketing Professional Program</div>
+      <div style="font-size:8.5pt;color:rgba(255,255,255,0.45);letter-spacing:1px;font-family:'JetBrains Mono',monospace;">3 Level · 24 Pertemuan · 48 Jam Pelajaran</div>
+      <div style="margin-top:4mm;display:flex;gap:4mm;justify-content:center;">
+        <div style="background:rgba(201,168,76,0.12);border:1px solid rgba(201,168,76,0.3);padding:3px 12px;font-family:'JetBrains Mono',monospace;font-size:6.5pt;color:var(--gold);letter-spacing:1px;">Basic · Intermediate · Advance</div>
+        <div style="background:rgba(201,168,76,0.12);border:1px solid rgba(201,168,76,0.3);padding:3px 12px;font-family:'JetBrains Mono',monospace;font-size:6.5pt;color:var(--gold);letter-spacing:1px;">Lulus dengan Predikat _______</div>
+      </div>
+    </div>
+
+    <div style="display:flex;justify-content:space-between;width:100%;align-items:flex-end;">
+      <div style="text-align:center;">
+        <div style="font-family:'JetBrains Mono',monospace;font-size:6pt;color:rgba(255,255,255,0.3);letter-spacing:2px;text-transform:uppercase;margin-bottom:2mm;">Nomor Sertifikat</div>
+        <div style="font-family:'Playfair Display',serif;font-size:9pt;color:var(--gold-light);">EKA-DM-2025-______</div>
+      </div>
+      <div style="text-align:center;">
+        <div style="border-bottom:1px solid rgba(255,255,255,0.25);width:60mm;margin:0 auto 2mm;"></div>
+        <div style="font-family:'JetBrains Mono',monospace;font-size:7pt;color:rgba(255,255,255,0.4);letter-spacing:1px;">Direktur Program</div>
+        <div style="font-size:8pt;color:rgba(255,255,255,0.45);margin-top:1mm;">Edu Kreasi Akademi</div>
+      </div>
+      <div style="text-align:center;">
+        <div style="font-family:'JetBrains Mono',monospace;font-size:6pt;color:rgba(255,255,255,0.3);letter-spacing:2px;text-transform:uppercase;margin-bottom:2mm;">Tanggal</div>
+        <div style="font-family:'Playfair Display',serif;font-size:9pt;color:var(--gold-light);">__________ 2025</div>
+      </div>
+    </div>
+  </div>
+</section>
+</body>
+</html>
